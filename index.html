@@ -1,0 +1,2944 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="nocturne">
+  <title>قد التحدي مع جهار — مستشفى القنطرة شرق المركزي</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* Page and surfaces: Prussian midnight navy steps */
+      --background: #0a101d;
+      --surface-container-low: #0e1626;
+      --surface-container: #111b2e;
+      --surface-container-high: #17243c;
+
+      /* Text */
+      --on-surface: #f2ece1;
+      --on-surface-variant: #9ba8bf;
+
+      /* Borders */
+      --outline: #384d73;
+      --outline-variant: #21304d;
+
+      /* Accents: Royal Gold & Horizon Sky */
+      --primary: #dfaa5b;
+      --on-primary: #0a101d;
+      --primary-container: #2b261c;
+      --on-primary-container: #f5dcb0;
+      --secondary: #687a99;
+      --tertiary: #7cc4e8;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* Semantic */
+      --positive: #52d19c;
+      --on-positive: #062115;
+      --warning: #dfaa5b;
+      --focus: #dfaa5b;
+
+      /* Data series */
+      --data-1: #dfaa5b;
+      --data-2: #7cc4e8;
+      --data-3: #52d19c;
+      --data-4: #e07a5f;
+      --data-context: #4a5d80;
+
+      /* Translucent & Gradient Tokens */
+      --panel-highlight: inset 0 1px 0 rgba(242, 236, 225, 0.06);
+      --brass-glow: radial-gradient(circle at 15% 12%, rgba(223, 170, 91, 0.14), transparent 52%);
+      --sky-glow: radial-gradient(circle at 88% 85%, rgba(124, 196, 232, 0.08), transparent 45%);
+      --sky-tint: rgba(124, 196, 232, 0.12);
+      --sky-border: rgba(124, 196, 232, 0.35);
+      --brass-tint: rgba(223, 170, 91, 0.14);
+      --brass-border: rgba(223, 170, 91, 0.42);
+      --positive-tint: rgba(82, 209, 156, 0.13);
+      --positive-border: rgba(82, 209, 156, 0.45);
+      --error-tint: rgba(242, 116, 116, 0.13);
+      --error-border: rgba(242, 116, 116, 0.45);
+      --royal-shadow: 0 16px 40px rgba(4, 8, 18, 0.48);
+      --print-bg: #ffffff;
+      --print-ink: #000000;
+      --print-navy: #14213d;
+
+      /* Fonts */
+      --font-headline: 'Amiri', 'Noto Sans Arabic', serif;
+      --font-body: 'Noto Sans Arabic', sans-serif;
+      --font-label: 'Noto Sans Arabic', 'JetBrains Mono', monospace;
+      --font-mono: 'JetBrains Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.375rem;
+      --rounded-lg: 0.75rem;
+      --rounded-full: 9999px;
+
+      /* Hairlines */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --brass-hairline: 1px solid var(--brass-border);
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.35rem + 1.4vw, 2.5rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.8125rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+      --space-3xl: 5rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Royal Header Hero */
+    .royal-header {
+      background-color: var(--surface-container-low);
+      background-image: var(--brass-glow), var(--sky-glow);
+      border-bottom: 2px solid var(--brass-border);
+      box-shadow: var(--panel-highlight);
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-lg);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .brand-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-identity {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .royal-crest {
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      background: var(--surface-container);
+      border: var(--brass-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--panel-highlight);
+    }
+    .brand-titles h1 {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--on-surface);
+    }
+    .brand-titles h1 .gold-accent {
+      color: var(--primary);
+    }
+    .hospital-subtitle {
+      margin: var(--space-xs) 0 0;
+      font-size: var(--body-size);
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .director-endorsement {
+      background: var(--surface-container);
+      border: var(--brass-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      box-shadow: var(--panel-highlight);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .director-role-tag {
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .director-name {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .director-name-en {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+    }
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .nav-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .nav-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-tab.is-director {
+      border-color: var(--brass-border);
+      color: var(--primary);
+    }
+    .nav-tab.is-director.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .live-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--sky-tint);
+      border: 1px solid var(--sky-border);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    /* Panels & Luxury Cards */
+    .panel {
+      background: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--panel-highlight), var(--royal-shadow);
+      padding: var(--space-lg);
+    }
+    .panel-royal {
+      background: var(--surface-container);
+      border: var(--brass-hairline);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--panel-highlight), var(--royal-shadow);
+      padding: var(--space-lg);
+    }
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+    }
+    .panel-title {
+      margin: 0;
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+    .panel-kicker {
+      margin: 0 0 var(--space-xs);
+      font-size: var(--label-size);
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Quick Resource Banner (Drive Links) */
+    .resources-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .resource-btn-card {
+      background: var(--surface-container-low);
+      border: var(--brass-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      text-align: right;
+      cursor: pointer;
+      transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+      min-height: 44px;
+    }
+    .resource-btn-card:hover {
+      background: var(--surface-container-high);
+      transform: translateY(-2px);
+    }
+    .resource-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .resource-title {
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      color: var(--primary);
+    }
+    .resource-badge {
+      background: var(--brass-tint);
+      border: 1px solid var(--brass-border);
+      color: var(--on-primary-container);
+      border-radius: var(--rounded);
+      padding: 2px var(--space-sm);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .resource-desc {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .resource-url-box {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--tertiary);
+      word-break: break-all;
+      direction: ltr;
+      text-align: left;
+    }
+    .resource-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .copy-feedback {
+      font-size: var(--label-size);
+      color: var(--positive);
+      font-weight: 600;
+    }
+
+    /* Reference Drawer */
+    .reference-drawer {
+      margin-top: var(--space-md);
+      background: var(--background);
+      border: var(--brass-hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .reference-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+    .reference-list {
+      margin: 0;
+      padding-right: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background: transparent;
+      border-color: var(--outline);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-sky {
+      background: var(--sky-tint);
+      border-color: var(--sky-border);
+      color: var(--tertiary);
+    }
+    .btn-sky:hover:not(:disabled) {
+      background: var(--surface-container-high);
+    }
+    .btn-danger {
+      background: var(--error-tint);
+      border-color: var(--error-border);
+      color: var(--error);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--error);
+      color: var(--on-error);
+    }
+
+    /* Form Controls */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .field-input, .field-select, .field-textarea {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: var(--hairline-strong);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .field-select {
+      padding-left: var(--space-xl);
+    }
+    .field-textarea {
+      min-height: 112px;
+      resize: vertical;
+      line-height: 1.65;
+    }
+    .field-input:focus, .field-select:focus, .field-textarea:focus {
+      border-color: var(--primary);
+    }
+    .inline-msg {
+      min-height: 1.4em;
+      font-size: var(--label-size);
+      margin-top: var(--space-xs);
+    }
+    .inline-msg.is-error { color: var(--error); font-weight: 600; }
+    .inline-msg.is-success { color: var(--positive); font-weight: 600; }
+
+    /* Challenge Arena Layout */
+    .arena-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .kpi-tile {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      box-shadow: var(--panel-highlight);
+    }
+    .kpi-label {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .kpi-val {
+      font-family: var(--font-mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .kpi-val.is-gold { color: var(--primary); }
+    .kpi-val.is-mint { color: var(--positive); }
+    .kpi-val.is-sky { color: var(--tertiary); }
+
+    /* Progress Bar & 29-Node Map */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded-full);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width var(--dur-short) var(--ease-out);
+      width: 0%;
+    }
+    .standards-matrix {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: var(--space-xs);
+      margin-top: var(--space-md);
+    }
+    .std-node {
+      min-height: 38px;
+      border-radius: var(--rounded);
+      border: var(--hairline);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .std-node:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .std-node.is-current {
+      border-color: var(--primary);
+      background: var(--brass-tint);
+      color: var(--primary);
+      box-shadow: 0 0 0 1px var(--primary);
+    }
+    .std-node.is-correct {
+      border-color: var(--positive-border);
+      background: var(--positive-tint);
+      color: var(--positive);
+    }
+    .std-node.is-wrong {
+      border-color: var(--error-border);
+      background: var(--error-tint);
+      color: var(--error);
+    }
+
+    /* Question Card */
+    .question-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .std-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--brass-tint);
+      border: 1px solid var(--brass-border);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .stage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--sky-tint);
+      border: 1px solid var(--sky-border);
+      color: var(--tertiary);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+    .question-text {
+      font-family: var(--font-headline);
+      font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.55rem);
+      line-height: 1.55;
+      margin: 0 0 var(--space-lg);
+      color: var(--on-surface);
+    }
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 52px;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--hairline-strong);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      text-align: right;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .option-btn:disabled {
+      cursor: default;
+    }
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: var(--hairline-strong);
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-tint);
+      border-color: var(--positive-border);
+    }
+    .option-btn.is-correct .option-letter {
+      background: var(--positive);
+      color: var(--on-positive);
+      border-color: var(--positive);
+    }
+    .option-btn.is-wrong {
+      background: var(--error-tint);
+      border-color: var(--error-border);
+    }
+    .option-btn.is-wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .rationale-box {
+      margin-top: var(--space-lg);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border-right: 4px solid var(--primary);
+      border-top: var(--hairline);
+      border-left: var(--hairline);
+      border-bottom: var(--hairline);
+    }
+    .rationale-box.is-correct {
+      border-right-color: var(--positive);
+    }
+    .rationale-box.is-wrong {
+      border-right-color: var(--error);
+    }
+    .rationale-title {
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .rationale-text {
+      margin: 0;
+      color: var(--on-surface-variant);
+      line-height: 1.65;
+    }
+
+    .question-footer {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .lock-hint {
+      font-size: var(--label-size);
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    /* Royal Certificate */
+    .certificate-frame {
+      background: var(--background);
+      background-image: var(--brass-glow), var(--sky-glow);
+      border: 2px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+      text-align: center;
+      position: relative;
+      box-shadow: inset 0 0 0 6px var(--background), inset 0 0 0 7px var(--brass-border);
+    }
+    .cert-hospital {
+      font-size: var(--subhead-size);
+      color: var(--tertiary);
+      font-weight: 700;
+      margin: 0 0 var(--space-xs);
+    }
+    .cert-title {
+      font-family: var(--font-headline);
+      font-size: clamp(1.75rem, 1.3rem + 1.5vw, 2.4rem);
+      color: var(--primary);
+      margin: 0 0 var(--space-md);
+    }
+    .cert-recipient {
+      font-family: var(--font-headline);
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+      color: var(--on-surface);
+      margin: var(--space-sm) 0;
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--brass-hairline);
+      display: inline-block;
+      min-width: 240px;
+    }
+    .cert-meta-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-lg);
+      margin: var(--space-lg) 0;
+    }
+    .cert-signature {
+      margin-top: var(--space-xl);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-around;
+      gap: var(--space-lg);
+    }
+
+    /* Data Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      background: var(--background);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: right;
+    }
+    th {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-hairline);
+      white-space: nowrap;
+    }
+    td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    .num-cell {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    /* Status Badges */
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .pill-mint {
+      background: var(--positive-tint);
+      border: 1px solid var(--positive-border);
+      color: var(--positive);
+    }
+    .pill-gold {
+      background: var(--brass-tint);
+      border: 1px solid var(--brass-border);
+      color: var(--primary);
+    }
+    .pill-error {
+      background: var(--error-tint);
+      border: 1px solid var(--error-border);
+      color: var(--error);
+    }
+    .pill-sky {
+      background: var(--sky-tint);
+      border: 1px solid var(--sky-border);
+      color: var(--tertiary);
+    }
+
+    /* Chart Well */
+    .chart-well {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      min-height: 320px;
+      position: relative;
+    }
+
+    /* Training Needs Cards */
+    .needs-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .need-card {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-right: 3px solid var(--primary);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .empty-state {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+    }
+
+    .is-hidden { display: none !important; }
+
+    /* Container Queries & Mobile Breakpoint */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .panel, .panel-royal { padding: var(--space-md); }
+    }
+
+    @media (max-width: 900px) {
+      .arena-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-sm);
+        gap: var(--space-md);
+      }
+      .header-inner {
+        padding: var(--space-md);
+      }
+      .royal-crest {
+        width: 50px;
+        height: 50px;
+      }
+      .nav-tab {
+        flex: 1 1 auto;
+        justify-content: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+
+    @media print {
+      .royal-header, .nav-bar, .no-print, #section-resources, #sidebar-panel {
+        display: none !important;
+      }
+      body {
+        background: var(--print-bg);
+        color: var(--print-ink);
+      }
+      .certificate-frame {
+        border: 3px solid var(--print-navy);
+        color: var(--print-ink);
+        background: var(--print-bg);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="royal-header">
+    <div class="header-inner">
+      <div class="brand-bar">
+        <div class="brand-identity">
+          <div class="royal-crest" aria-hidden="true">
+            <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 4L56 14V31C56 46.5 45.6 56.6 32 60C18.4 56.6 8 46.5 8 31V14L32 4Z" fill="#111b2e" stroke="#dfaa5b" stroke-width="2.5"/>
+              <path d="M32 10L50 17.5V30.8C50 43.2 42 51.3 32 54.2C22 51.3 14 43.2 14 30.8V17.5L32 10Z" stroke="#7cc4e8" stroke-width="1.2" stroke-opacity="0.6"/>
+              <path d="M32 20V42M21 31H43" stroke="#dfaa5b" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="32" cy="14" r="2.2" fill="#dfaa5b"/>
+            </svg>
+          </div>
+          <div class="brand-titles">
+            <h1>قد التحدي مع <span class="gold-accent">جهار</span> — اللعبة التفاعلية لمعايير اعتماد المستشفيات</h1>
+            <p class="hospital-subtitle">مستشفى القنطرة شرق المركزي · منظومة التأهيل الشامل لمعايير GAHAR و <bdi dir="ltr">ESR / GSR</bdi></p>
+          </div>
+        </div>
+
+        <div class="director-endorsement">
+          <span class="director-role-tag">إشراف واعتماد إدارة الجودة وسلامة المرضى</span>
+          <span class="director-name">مس شيماء عبدالفتاح علي همام</span>
+          <span class="director-name-en" dir="ltr">Ms. Shimaa Abdelfatah Ali Hammam — Quality Management Director</span>
+        </div>
+      </div>
+
+      <nav class="nav-bar" aria-label="التنقل الرئيسي">
+        <div class="nav-tabs">
+          <button type="button" class="nav-tab is-active" id="tab-arena" onclick="switchView('arena')">
+            <i data-lucide="award" aria-hidden="true"></i>
+            <span>ساحة التحدي (<bdi dir="ltr">29</bdi> معياراً)</span>
+          </button>
+          <button type="button" class="nav-tab" id="tab-hub" onclick="switchView('hub')">
+            <i data-lucide="trophy" aria-hidden="true"></i>
+            <span>لوحة الأبطال والسياسات</span>
+          </button>
+          <button type="button" class="nav-tab is-director" id="tab-director" onclick="switchView('director')">
+            <i data-lucide="shield-check" aria-hidden="true"></i>
+            <span>بوابة مديرة الجودة</span>
+          </button>
+        </div>
+        <div class="live-status-pill" id="header-progress-pill">
+          <i data-lucide="bookmark-check" aria-hidden="true"></i>
+          <span>التقدم محفوظ تلقائياً</span>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- VIEW 1: CHALLENGE ARENA -->
+    <section id="view-arena" class="card-wrapper">
+      <!-- Onboarding / Employee Profile Card -->
+      <div class="panel-royal no-print" id="onboarding-panel" style="margin-bottom: var(--space-lg);">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">بطاقة المتسابق — مستشفى القنطرة شرق المركزي</p>
+            <h2 class="panel-title">تسجيل بيانات الموظف والبدء في التحدي</h2>
+          </div>
+          <span class="pill-badge pill-gold" id="session-status-badge">جاهز للبدء</span>
+        </div>
+
+        <form class="form-grid" onsubmit="saveEmployeeProfile(event)">
+          <div class="field-group">
+            <label class="field-label" for="emp-name">الاسم الكامل للموظف / الموظفة</label>
+            <input class="field-input" type="text" id="emp-name" placeholder="مثال: د. أحمد محمود / م. سارة علي" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="emp-dept">القسم / الوحدة الطبية</label>
+            <select class="field-select" id="emp-dept" required>
+              <option value="">اختر القسم...</option>
+              <option value="الطوارئ والاستقبال">الطوارئ والاستقبال</option>
+              <option value="الرعاية المركزة">الرعاية المركزة</option>
+              <option value="العمليات والتعقيم">العمليات والتعقيم</option>
+              <option value="الأقسام الداخلية (باطنة/جراحة)">الأقسام الداخلية (باطنة/جراحة)</option>
+              <option value="النساء والتوليد">النساء والتوليد</option>
+              <option value="الأطفال والحضانات">الأطفال والحضانات</option>
+              <option value="الغسيل الكلوي">الغسيل الكلوي</option>
+              <option value="المعمل وبنك الدم">المعمل وبنك الدم</option>
+              <option value="الصيدلية الإكلينيكية">الصيدلية الإكلينيكية</option>
+              <option value="الأشعة التشخيصية">الأشعة التشخيصية</option>
+              <option value="مكافحة العدوى والجودة">مكافحة العدوى والجودة</option>
+              <option value="الإدارة والخدمات المساندة">الإدارة والخدمات المساندة</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="emp-role">التصنيف الوظيفي</label>
+            <select class="field-select" id="emp-role" required>
+              <option value="">اختر المسمى...</option>
+              <option value="طبيب">طبيب</option>
+              <option value="تمريض">تمريض</option>
+              <option value="صيدلي">صيدلي</option>
+              <option value="أخصائي معمل / أشعة">أخصائي معمل / أشعة</option>
+              <option value="فني صحي">فني صحي</option>
+              <option value="إداري / جودة">إداري / جودة</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <button type="submit" class="btn btn-primary" id="btn-start-challenge">
+              <i data-lucide="play" aria-hidden="true"></i>
+              <span>حفظ والبدء / متابعة التحدي</span>
+            </button>
+          </div>
+        </form>
+        <div class="inline-msg" id="onboarding-msg" aria-live="polite"></div>
+      </div>
+
+      <div class="arena-layout">
+        <!-- Main Question Column -->
+        <div style="display: grid; gap: var(--space-lg);">
+          <!-- Active Question Card -->
+          <article class="panel-royal" id="question-card">
+            <div class="question-meta-row">
+              <span class="std-badge" id="q-std-badge">المعيار 1 من 29</span>
+              <span class="stage-badge" id="q-stage-badge">المرحلة 1</span>
+            </div>
+
+            <div class="progress-track" aria-label="نسبة التقدم في التحدي">
+              <div class="progress-fill" id="challenge-progress-fill"></div>
+            </div>
+
+            <h3 class="question-text" id="q-text" style="margin-top: var(--space-lg);">جاري تحميل السؤال...</h3>
+
+            <div class="options-list" id="q-options" role="radiogroup" aria-label="خيارات الإجابة"></div>
+
+            <div class="rationale-box is-hidden" id="q-rationale" aria-live="polite">
+              <p class="rationale-title" id="q-rationale-title"></p>
+              <p class="rationale-text" id="q-rationale-body"></p>
+            </div>
+
+            <div class="question-footer">
+              <div class="lock-hint" id="progression-lock-hint">
+                <i data-lucide="lock" aria-hidden="true"></i>
+                <span>يجب اختيار الإجابة أولاً لفتح زر الانتقال (التخطي غير مسموح)</span>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+                <button type="button" class="btn btn-secondary" id="btn-prev-q" onclick="goPrevQuestion()">
+                  <span>السابق</span>
+                </button>
+                <button type="button" class="btn btn-primary" id="btn-next-q" onclick="goNextQuestion()" disabled>
+                  <span id="btn-next-label">السؤال التالي</span>
+                  <i data-lucide="arrow-left" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Completion & Royal Certificate Panel -->
+          <section class="panel-royal is-hidden" id="certificate-panel">
+            <div class="certificate-frame">
+              <p class="cert-hospital">جمهورية مصر العربية · الهيئة العامة للرعاية الصحية / مستشفى القنطرة شرق المركزي</p>
+              <h2 class="cert-title">شهادة اجتياز وكفاءة معايير الاعتماد <bdi dir="ltr">(GAHAR · ESR)</bdi></h2>
+              <p style="margin: 0; color: var(--on-surface-variant);">تشهد إدارة الجودة وسلامة المرضى بأن الزميل / الزميلة:</p>
+              <div class="cert-recipient" id="cert-name">—</div>
+              <p style="margin: var(--space-xs) 0 0; color: var(--tertiary);" id="cert-dept-role">—</p>
+
+              <div class="cert-meta-grid">
+                <div class="kpi-tile" style="min-width: 140px;">
+                  <div class="kpi-label">الدرجة النهائية</div>
+                  <div class="kpi-val is-gold" id="cert-score">0 / 29</div>
+                </div>
+                <div class="kpi-tile" style="min-width: 140px;">
+                  <div class="kpi-label">نسبة الإتقان</div>
+                  <div class="kpi-val is-mint" id="cert-pct">0%</div>
+                </div>
+                <div class="kpi-tile" style="min-width: 160px;">
+                  <div class="kpi-label">التقدير المعتمد</div>
+                  <div class="kpi-val is-sky" id="cert-grade" style="font-size: 1.15rem;">—</div>
+                </div>
+              </div>
+
+              <div class="cert-signature">
+                <div>
+                  <div style="font-size: var(--label-size); color: var(--primary); font-weight: 700;">اعتماد مديرة إدارة الجودة</div>
+                  <div style="font-family: var(--font-headline); font-size: 1.2rem; font-weight: 700;">مس شيماء عبدالفتاح علي همام</div>
+                  <div style="font-size: 0.75rem; color: var(--on-surface-variant);" dir="ltr">Quality Management Director</div>
+                </div>
+                <div>
+                  <div style="font-size: var(--label-size); color: var(--tertiary); font-weight: 700;">تاريخ الإنجاز</div>
+                  <div class="num-cell" id="cert-date">—</div>
+                  <div style="font-size: 0.75rem; color: var(--on-surface-variant);">مستشفى القنطرة شرق المركزي</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="no-print" style="display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-md); margin-top: var(--space-lg);">
+              <button type="button" class="btn btn-primary" onclick="printCertificate()">
+                <i data-lucide="printer" aria-hidden="true"></i>
+                <span>طباعة الشهادة / حفظ كـ <bdi dir="ltr">PDF</bdi></span>
+              </button>
+              <button type="button" class="btn btn-sky" onclick="exportEmployeeResult()">
+                <i data-lucide="download" aria-hidden="true"></i>
+                <span>تصدير نتيجة التحدي (<bdi dir="ltr">TXT</bdi>)</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-retake" onclick="retakeChallenge(this)">
+                <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                <span>بدء محاولة جديدة</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Open-Text Training Needs Assessment (Requirement #2) -->
+          <section class="panel-royal no-print" id="training-needs-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">التطوير المهني المستمر — يصل مباشرة لبوابة مس شيماء</p>
+                <h2 class="panel-title">تقييم احتياجات التدريب (حقل مفتوح حر)</h2>
+              </div>
+              <span class="pill-badge pill-sky">تسميع فوري لإدارة الجودة</span>
+            </div>
+
+            <form onsubmit="submitTrainingNeed(event)" style="display: grid; gap: var(--space-md);">
+              <div class="form-grid">
+                <div class="field-group">
+                  <label class="field-label" for="need-urgency">درجة الاحتياج التدريبي</label>
+                  <select class="field-select" id="need-urgency" required>
+                    <option value="">حدد درجة الاحتياج...</option>
+                    <option value="عاجل ومرتفع">عاجل ومرتفع (أولوية قصوى)</option>
+                    <option value="متوسط">متوسط (خلال الخطة الشهرية)</option>
+                    <option value="تطويري وتذكيري">تطويري وتذكيري (لتعزيز المهارة)</option>
+                  </select>
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="need-topic-domain">المحور المرتبط (اختياري)</label>
+                  <select class="field-select" id="need-topic-domain">
+                    <option value="عام / شامل لعدة معايير">عام / شامل لعدة معايير</option>
+                    <option value="الكود بلو وعربة الطوارئ">الكود بلو وعربة الطوارئ</option>
+                    <option value="الأوامر الشفهية والنتائج الحرجة">الأوامر الشفهية والنتائج الحرجة</option>
+                    <option value="تقييم المخاطر (السقوط / القرح / VTE)">تقييم المخاطر (السقوط / القرح / VTE)</option>
+                    <option value="مكافحة العدوى والحقن الآمن">مكافحة العدوى والحقن الآمن</option>
+                    <option value="السلامة الجراحية وتحديد الموقع">السلامة الجراحية وتحديد الموقع</option>
+                    <option value="بروتوكول الحريق RACE/PASS والبيئة">بروتوكول الحريق RACE/PASS والبيئة</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="need-open-text">اكتب بنفسك المواضيع والمهارات التي ترى أنك بحاجة للتدريب العملي أو النظري عليها</label>
+                <textarea class="field-textarea" id="need-open-text" placeholder="اكتب بحرية المواضيع، المهارات الإكلينيكية، أو السياسات التي تحتاج تدريباً عملياً عليها في قسمك..." required></textarea>
+              </div>
+
+              <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md);">
+                <button type="submit" class="btn btn-primary">
+                  <i data-lucide="send" aria-hidden="true"></i>
+                  <span>إرسال الاحتياج التدريبي لإدارة الجودة</span>
+                </button>
+                <span class="inline-msg" id="need-submit-msg" aria-live="polite"></span>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <!-- Sidebar Telemetry & 29-Standards Progress Map -->
+        <aside id="sidebar-panel" style="display: grid; gap: var(--space-lg);">
+          <div class="panel">
+            <h3 class="panel-title" style="font-size: var(--subhead-size); margin-bottom: var(--space-md);">مؤشرات الأداء الحالية</h3>
+            <div class="kpi-strip">
+              <div class="kpi-tile">
+                <div class="kpi-label">النقاط الصحيحة</div>
+                <div class="kpi-val is-mint" id="kpi-score">0 / 29</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">المُجاب عليه</div>
+                <div class="kpi-val is-gold" id="kpi-answered">0 / 29</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">سلسلة الإتقان</div>
+                <div class="kpi-val is-sky" id="kpi-streak">0</div>
+              </div>
+              <div class="kpi-tile">
+                <div class="kpi-label">نسبة الدقة</div>
+                <div class="kpi-val" id="kpi-accuracy">0%</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-xs);">
+              <h3 class="panel-title" style="font-size: var(--subhead-size); margin: 0;">خريطة المعايير (<bdi dir="ltr">29</bdi>)</h3>
+              <span class="pill-badge pill-gold">قفل التخطي مفعّل</span>
+            </div>
+            <p style="margin: 0; font-size: var(--label-size); color: var(--on-surface-variant);">
+              تُفتح الأسئلة تباعاً بعد الإجابة على المعيار الحالي فقط. يمكنك مراجعة الأسئلة التي أتممتها.
+            </p>
+            <div class="standards-matrix" id="standards-matrix"></div>
+          </div>
+
+          <!-- Quick Reference Links inside Sidebar too -->
+          <div class="panel">
+            <h3 class="panel-title" style="font-size: var(--subhead-size); margin-bottom: var(--space-sm);">المراجع الرسمية المعتمدة</h3>
+            <div style="display: grid; gap: var(--space-sm);">
+              <button type="button" class="btn btn-sky" style="width: 100%; justify-content: flex-start;" onclick="openDriveResource('policies')">
+                <i data-lucide="folder-open" aria-hidden="true"></i>
+                <span>📱 السياسات المعتمدة (Google Drive)</span>
+              </button>
+              <button type="button" class="btn btn-secondary" style="width: 100%; justify-content: flex-start; border-color: var(--brass-border); color: var(--primary);" onclick="openDriveResource('esr')">
+                <i data-lucide="file-text" aria-hidden="true"></i>
+                <span>📄 دليل معايير ESR / GSR</span>
+              </button>
+            </div>
+            <div class="inline-msg is-success" id="sidebar-copy-msg" aria-live="polite"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VIEW 2: LEADERBOARD & APPROVED POLICIES HUB -->
+    <section id="view-hub" class="is-hidden" style="display: grid; gap: var(--space-lg);">
+      <!-- Requirement #4: Direct Clickable Link Buttons -->
+      <div class="panel-royal" id="section-resources">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">مكتبة الجودة المعتمدة — مستشفى القنطرة شرق المركزي</p>
+            <h2 class="panel-title">الروابط المباشرة للسياسات والأدلة المرجعية</h2>
+          </div>
+          <span class="pill-badge pill-gold">نسخ مباشر + ملخص تفاعلي</span>
+        </div>
+
+        <div class="resources-grid">
+          <button type="button" class="resource-btn-card" onclick="openDriveResource('policies')">
+            <div class="resource-card-top">
+              <span class="resource-title">📱 السياسات المعتمدة (Google Drive)</span>
+              <span class="resource-badge">نسخ وفتح الدليل</span>
+            </div>
+            <p class="resource-desc">مجلد السياسات والإجراءات القياسية المعتمدة لمستشفى القنطرة شرق المركزي.</p>
+            <div class="resource-url-box" dir="ltr">https://drive.google.com/drive/folders/1NGfw-2Cov2b2sVRcLeEb1WiU2kO2m8IA?usp=sharing</div>
+            <div class="resource-actions-row">
+              <span class="copy-feedback" id="feedback-policies">اضغط للنسخ السريع واستعراض ملخص السياسات</span>
+              <i data-lucide="copy" aria-hidden="true"></i>
+            </div>
+          </button>
+
+          <button type="button" class="resource-btn-card" onclick="openDriveResource('esr')">
+            <div class="resource-card-top">
+              <span class="resource-title">📄 دليل معايير ESR / GSR</span>
+              <span class="resource-badge">نسخ وفتح الدليل</span>
+            </div>
+            <p class="resource-desc">الدليل المرجعي الشامل لمتطلبات السلامة الأساسية ومعايير اعتماد المستشفيات.</p>
+            <div class="resource-url-box" dir="ltr">https://drive.google.com/file/d/1nTLLQoeLlpY48OQnOQCEeeNKWMEkrkBK/view?usp=sharing</div>
+            <div class="resource-actions-row">
+              <span class="copy-feedback" id="feedback-esr">اضغط للنسخ السريع واستعراض ملخص المعايير</span>
+              <i data-lucide="copy" aria-hidden="true"></i>
+            </div>
+          </button>
+        </div>
+
+        <!-- Inline Reference Drawer -->
+        <div class="reference-drawer is-hidden" id="resource-drawer">
+          <div class="reference-drawer-head">
+            <div>
+              <h3 class="panel-title" id="drawer-title" style="font-size: var(--subhead-size);">ملخص المرجع</h3>
+              <p style="margin: 4px 0 0; font-size: var(--label-size); color: var(--positive);" id="drawer-copy-status"></p>
+            </div>
+            <button type="button" class="btn btn-secondary" onclick="closeResourceDrawer()">إغلاق</button>
+          </div>
+          <div class="resource-url-box" id="drawer-url-display" style="margin-bottom: var(--space-md);"></div>
+          <p style="margin: 0 0 var(--space-sm); font-size: var(--label-size); color: var(--on-surface-variant);">
+            تم نسخ الرابط تلقائياً إلى الحافظة (ويمكنك نسخه يدوياً من المربع أعلاه ولصقه في المتصفح). كما يمكنك مراجعة أبرز بنود هذا الدليل مباشرة أدناه:
+          </p>
+          <ul class="reference-list" id="drawer-points"></ul>
+        </div>
+      </div>
+
+      <!-- Hospital Leaderboard -->
+      <div class="panel-royal">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">التنافس الإيجابي بين الأقسام الطبية</p>
+            <h2 class="panel-title">🏅 لوحة الأبطال — مستشفى القنطرة شرق المركزي</h2>
+          </div>
+          <span class="pill-badge pill-mint" id="leaderboard-count-badge">0 مشارك</span>
+        </div>
+
+        <div id="leaderboard-container"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: QUALITY DIRECTOR PORTAL (PIN: 2542) -->
+    <section id="view-director" class="is-hidden" style="display: grid; gap: var(--space-lg);">
+      <!-- Password Gate -->
+      <div class="panel-royal" id="director-login-card" style="max-width: 520px; margin: var(--space-xl) auto; width: 100%;">
+        <div class="panel-header">
+          <div>
+            <p class="panel-kicker">وصول مقيد ومؤمّن</p>
+            <h2 class="panel-title">بوابة مديرة إدارة الجودة</h2>
+          </div>
+          <i data-lucide="lock" aria-hidden="true"></i>
+        </div>
+        <p style="margin: 0 0 var(--space-md); color: var(--on-surface-variant);">
+          هذه البوابة مخصصة لـ <strong>مس شيماء عبدالفتاح علي همام</strong> لاستعراض نتائج الموظفين، تحليل المعايير الأكثر خطأً، ومتابعة احتياجات التدريب المسجلة لكل قسم.
+        </p>
+
+        <form onsubmit="submitDirectorLogin(event)" style="display: grid; gap: var(--space-md);">
+          <div class="field-group">
+            <label class="field-label" for="director-pin-input">رمز المرور الخاص بمديرة الجودة</label>
+            <input class="field-input" type="password" id="director-pin-input" inputmode="numeric" autocomplete="off" placeholder="أدخل رمز المرور..." required>
+          </div>
+          <button type="submit" class="btn btn-primary">
+            <i data-lucide="key-round" aria-hidden="true"></i>
+            <span>فتح لوحة التحكم التنفيذية</span>
+          </button>
+          <div class="inline-msg is-error" id="director-pin-error" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <!-- Unlocked Quality Director Dashboard -->
+      <div id="director-dashboard" class="is-hidden" style="display: grid; gap: var(--space-lg);">
+        <div class="panel-royal">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">لوحة التحكم التنفيذية — مستشفى القنطرة شرق المركزي</p>
+              <h2 class="panel-title">مرحباً مس شيماء عبدالفتاح علي همام — مؤشرات جودة التدريب والاعتماد</h2>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-sky" onclick="exportDirectorCsv()">
+                <i data-lucide="file-spreadsheet" aria-hidden="true"></i>
+                <span>تصدير التقرير (<bdi dir="ltr">CSV</bdi>)</span>
+              </button>
+              <button type="button" class="btn btn-danger" id="btn-director-reset" onclick="resetAllPortalData(this)">
+                <i data-lucide="trash-2" aria-hidden="true"></i>
+                <span>تصفير السجلات</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="lockDirectorPortal()">
+                <i data-lucide="lock" aria-hidden="true"></i>
+                <span>قفل البوابة</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-tile">
+              <div class="kpi-label">إجمالي الموظفين المُقيّمين</div>
+              <div class="kpi-val is-gold" id="dir-kpi-staff">0</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">متوسط الإتقان العام</div>
+              <div class="kpi-val is-sky" id="dir-kpi-avg">0%</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">نسبة الاجتياز (<bdi dir="ltr">≥ 80%</bdi>)</div>
+              <div class="kpi-val is-mint" id="dir-kpi-pass">0%</div>
+            </div>
+            <div class="kpi-tile">
+              <div class="kpi-label">احتياجات التدريب المفتوحة</div>
+              <div class="kpi-val is-gold" id="dir-kpi-needs">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics: Most Missed Standards Chart & Table -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">تحليل فجوات المعرفة السريرية</p>
+              <h3 class="panel-title">المعايير الأكثر خطأً بين الموظفين</h3>
+            </div>
+            <span class="pill-badge pill-error">أولوية التدريب التصحيحي</span>
+          </div>
+
+          <div class="chart-well" id="missed-chart-wrap" style="min-height: 320px; margin-bottom: var(--space-md);">
+            <canvas id="missed-standards-chart"></canvas>
+          </div>
+          <div id="missed-standards-list"></div>
+        </div>
+
+        <!-- Staff Scores Table -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">سجل الأداء الفردي والقسمي</p>
+              <h3 class="panel-title">درجات الموظفين في معايير <bdi dir="ltr">GAHAR</bdi></h3>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="dir-filter-dept">تصفية حسب القسم</label>
+              <select class="field-select" id="dir-filter-dept" onchange="renderDirectorTables()">
+                <option value="ALL">جميع الأقسام</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="dir-search-name">بحث باسم الموظف</label>
+              <input class="field-input" type="search" id="dir-search-name" placeholder="ابحث بالاسم..." oninput="renderDirectorTables()">
+            </div>
+          </div>
+
+          <div id="dir-staff-table-wrap"></div>
+        </div>
+
+        <!-- Training Needs Submitted by Staff -->
+        <div class="panel-royal">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">مخرجات الحقل المفتوح لتقييم الاحتياجات التدريبية</p>
+              <h3 class="panel-title">احتياجات التدريب المكتوبة لكل قسم</h3>
+            </div>
+          </div>
+
+          <div class="form-grid" style="margin-bottom: var(--space-md);">
+            <div class="field-group">
+              <label class="field-label" for="dir-needs-dept">تصفية الاحتياجات حسب القسم</label>
+              <select class="field-select" id="dir-needs-dept" onchange="renderDirectorNeeds()">
+                <option value="ALL">جميع الأقسام</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="dir-needs-urgency">تصفية حسب درجة الاحتياج</label>
+              <select class="field-select" id="dir-needs-urgency" onchange="renderDirectorNeeds()">
+                <option value="ALL">جميع الدرجات</option>
+                <option value="عاجل ومرتفع">عاجل ومرتفع</option>
+                <option value="متوسط">متوسط</option>
+                <option value="تطويري وتذكيري">تطويري وتذكيري</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="dir-needs-container"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const DRIVE_LINKS = {
+      policies: {
+        title: `السياسات المعتمدة — مستشفى القنطرة شرق المركزي (Google Drive)`,
+        url: `https://drive.google.com/drive/folders/1NGfw-2Cov2b2sVRcLeEb1WiU2kO2m8IA?usp=sharing`,
+        points: [
+          `سياسة الإبلاغ عن النتائج الحرجة خلال 10 دقائق مع التوثيق الإلزامي للقراءة العكسية (Read-Back).`,
+          `سياسة الاستجابة للكود بلو (3–5 دقائق) واستعاضة الكراش كار خلال 15 دقيقة والحالات الأربع لفتحها.`,
+          `سياسة حظر الأوامر الشفهية والهاتفية في جلسات الغسيل الكلوي ونقل الدم والمخدرات.`,
+          `سياسة السلامة الجراحية: تحديد موقع الجراحة بدائرة (⭕) فقط بقلم ثابت وتنفيذ الـ Time-Out.`,
+          `سياسات الوقاية من المخاطر: Braden و Braden Q لقرح الفراش، Hendrich II و Humpty Dumpty للسقوط، ونماذج VTE الأربعة.`,
+          `سياسات مكافحة العدوى والسلامة البيئية: غسيل الأيدي بالماء والصابون (40–60 ثانية) لـ C. difficile، منع تغطية الإبر، التتبع باللون الأحمر، وبروتوكول RACE / PASS.`
+        ]
+      },
+      esr: {
+        title: `دليل معايير السلامة الأساسية ESR / GSR والاعتماد`,
+        url: `https://drive.google.com/file/d/1nTLLQoeLlpY48OQnOQCEeeNKWMEkrkBK/view?usp=sharing`,
+        points: [
+          `المعيار الأساسي للتعريف الثنائي للمريض (IPSG 1) قبل أي دواء أو سحب عينة أو إجراء تداخلي.`,
+          `معايير التواصل الفعّال وتسليم المناوبات وفق نموذج SBAR وحظر الاختصارات الخطرة.`,
+          `سلامة الأدوية عالية الخطورة والأدوية المتشابهة شكلاً ونطقاً (LASA) والتحقق المزدوج المستقل.`,
+          `تأمين نقل الدم ومشتقاته والبقاء بجانب المريض خلال أول 15 دقيقة من بدء النقل.`,
+          `ثقافة السلامة العادلة (Just Culture) والإبلاغ الفوري عن الحوادث والأخطاء الوشيكة (OVR).`
+        ]
+      }
+    };
+
+    const QUESTIONS = [
+      {
+        id: 1,
+        stage: `المرحلة 1: التواصل والنتائج الحرجة`,
+        code: `GAHAR-COM-01`,
+        question: `ما هو الحد الزمني الأقصى المعتمد للإبلاغ عن النتائج المعملية أو الإشعاعية الحرجة، وما الإجراء التوثيقي الإلزامي المصاحب له؟`,
+        options: [
+          `خلال 10 دقائق مع التوثيق الإلزامي للقراءة العكسية (Read-Back)`,
+          `خلال 30 دقيقة عبر رسالة نصية دون الحاجة للتوثيق`,
+          `خلال 60 دقيقة عند تسليم النوبة التالية`,
+          `خلال ساعتين مع الاكتفاء بتسجيلها في دفتر المعمل`
+        ],
+        correct: 0,
+        rationale: `وفق سياسة النتائج الحرجة ومعايير GAHAR، يجب إبلاغ الطبيب المعالج أو المسؤول خلال 10 دقائق بحد أقصى من ظهور النتيجة، مع قيام المستلم بتكرار النتيجة (Read-Back) وتوثيق اسم المُبلِّغ والمُستلِم والوقت بدقة.`
+      },
+      {
+        id: 2,
+        stage: `المرحلة 1: التواصل والنتائج الحرجة`,
+        code: `GAHAR-COM-02`,
+        question: `عند استلام نتيجة حرجة هاتفياً في القسم الداخلي، ما العنصر الذي لا يجوز إغفاله في نموذج توثيق القراءة العكسية (Read-Back)؟`,
+        options: [
+          `تدوين النتيجة ثم قراءتها عكسياً للمُبلِّغ وتوثيق الوقت واسم المُبلِّغ والمُستلِم`,
+          `الاعتماد على الذاكرة وإبلاغ الطبيب شفاهة عند مروره الصباحي`,
+          `الاكتفاء بكتابة عبارة "نتيجة حرجة" دون ذكر القيمة الرقمية`,
+          `تأجيل التوثيق حتى طباعة التقرير الورقي نهاية اليوم`
+        ],
+        correct: 0,
+        rationale: `سلامة التواصل تتطلب: تدوين القيمة الكاملة (Write Down)، إعادة قراءتها عكسياً للمتصل (Read-Back)، وتوثيق التاريخ والساعة واسم المُبلِّغ واسم المُستلِم في الملف الطبي.`
+      },
+      {
+        id: 3,
+        stage: `المرحلة 1: التواصل والنتائج الحرجة`,
+        code: `GAHAR-MED-03`,
+        question: `ما الحالات الثلاث التي يُمنع فيها منعاً باتاً قبول الأوامر الشفهية أو الهاتفية (Verbal / Telephone Orders) وفق سياسات المستشفى؟`,
+        options: [
+          `جلسات الغسيل الكلوي، نقل الدم ومشتقاته، والأدوية المخدرة/المراقبة`,
+          `المحاليل الوريدية العادية، خافضات الحرارة، والمضادات الحيوية الفموية`,
+          `الفحوصات الروتينية، قياس العلامات الحيوية، وتغيير الضمادات البسيطة`,
+          `طلب استشارة تغذية علاجية أو علاج طبيعي`
+        ],
+        correct: 0,
+        rationale: `تُحظر الأوامر الشفهية والهاتفية قطعياً في الحالات عالية الخطورة وهي: الغسيل الكلوي (Hemodialysis)، نقل الدم ومشتقاته، والأدوية المخدرة (Narcotics)؛ ويجب أن تصدر بأمر مكتوب وموقّع.`
+      },
+      {
+        id: 4,
+        stage: `المرحلة 1: التواصل والنتائج الحرجة`,
+        code: `GAHAR-COM-04`,
+        question: `في الحالات الطارئة المسموح فيها بالأمر الهاتفي، خلال كم ساعة يجب على الطبيب الآمر التوقيع على الأمر في الملف الطبي؟`,
+        options: [
+          `خلال 24 ساعة من وقت إصدار الأمر`,
+          `خلال 72 ساعة بعد خروج المريض`,
+          `خلال أسبوع عند مراجعة السجلات الطبية`,
+          `لا يشترط التوقيع طالما سُجل في دفتر التمريض`
+        ],
+        correct: 0,
+        rationale: `بعد تنفيذ بروتوكول التدوين والقراءة العكسية (Read-Back) للأمر الهاتفي الطارئ، يلتزم الطبيب بتوثيق توقيعه الرسمي وتاريخه خلال 24 ساعة بحد أقصى.`
+      },
+      {
+        id: 5,
+        stage: `المرحلة 1: التواصل والنتائج الحرجة`,
+        code: `GAHAR-COM-05`,
+        question: `ما الأداة القياسية المعتمدة لتسليم الحالات بين النوبات الطبية والتمريضية لضمان عدم ضياع أي معلومة حرجة؟`,
+        options: [
+          `نموذج التواصل المنظم SBAR (الموقف، الخلفية، التقييم، التوصية)`,
+          `التسليم الشفهي السريع عند باب القسم دون نموذج`,
+          `تبادل الملاحظات عبر المحادثات الشخصية غير الموثقة`,
+          `الاكتفاء بقراءة آخر سطر في تذكرة المريض`
+        ],
+        correct: 0,
+        rationale: `تعتمد معايير GAHAR أداة SBAR (Situation, Background, Assessment, Recommendation) لتوحيد هيكل التسليم بين الفرق الطبية وتقليل أخطاء التواصل.`
+      },
+      {
+        id: 6,
+        stage: `المرحلة 2: الاستجابة للطوارئ والكود بلو`,
+        code: `GAHAR-EMR-06`,
+        question: `ما هو زمن الاستجابة المستهدف والمعتمد لفريق الطوارئ القلبية الرئوية عند إطلاق نداء الكود بلو (Code Blue)؟`,
+        options: [
+          `من 3 إلى 5 دقائق كحد أقصى`,
+          `من 10 إلى 15 دقيقة`,
+          `خلال 20 دقيقة حسب بعد القسم`,
+          `لا يوجد وقت محدد للاستجابة`
+        ],
+        correct: 0,
+        rationale: `الاستجابة السريعة لنداء الكود بلو (Code Blue) يجب أن تتم خلال 3 إلى 5 دقائق لضمان التدخل الفوري بالإنعاش القلبي الرئوي وتفادي المضاعفات الدماغية.`
+      },
+      {
+        id: 7,
+        stage: `المرحلة 2: الاستجابة للطوارئ والكود بلو`,
+        code: `GAHAR-EMR-07`,
+        question: `خلال كم دقيقة يجب استعاضة وتجهيز عربة الطوارئ (Crash Cart) وإغلاقها بالقفل المرقم بعد انتهاء استخدامها؟`,
+        options: [
+          `خلال 15 دقيقة`,
+          `خلال ساعتين`,
+          `في نهاية النوبة المسائية`,
+          `خلال 24 ساعة في اليوم التالي`
+        ],
+        correct: 0,
+        rationale: `تنص السياسة المعتمدة على إعادة استعاضة جميع أدوية ومستلزمات الكراش كار وإغلاقها بقفل بلاستيكي مرقم جديد خلال 15 دقيقة من انتهاء الحدث لضمان جاهزيتها لأي طارئ لاحق.`
+      },
+      {
+        id: 8,
+        stage: `المرحلة 2: الاستجابة للطوارئ والكود بلو`,
+        code: `GAHAR-EMR-08`,
+        question: `أي من الخيارات التالية يمثل بدقة الحالات الأربع المعتمدة التي يُسمح فيها بفتح القفل المرقم لعربة الطوارئ (Crash Cart)؟`,
+        options: [
+          `حالة طوارئ فعلية (كود بلو)، انتهاء صلاحية، تلف أو فقد القفل، والجرد/الفحص الشهري المعتمد`,
+          `سحب سرنجات روتينية، إعطاء مسكن عادي، ترتيب الأدراج، أو عند طلب الزوار`,
+          `عند تغيير طاقم التمريض يومياً فقط دون مبرر طارئ`,
+          `يُسمح بفتحها لأي سبب روتيني في القسم لتعويض النواقص`
+        ],
+        correct: 0,
+        rationale: `تُفتح عربة الطوارئ حصراً في 4 حالات: (1) حالة طوارئ حقيقية/كود بلو، (2) وجود صنف منتهي أو قريب الصلاحية، (3) تلف أو فتح القفل المرقم، (4) الجرد والفحص الشهري الدوري المعتمد.`
+      },
+      {
+        id: 9,
+        stage: `المرحلة 2: الاستجابة للطوارئ والكود بلو`,
+        code: `GAHAR-EMR-09`,
+        question: `ما الإجراء اليومي الإلزامي تجاه جهاز الصدمات الكهربائية (Defibrillator) وقفل عربة الطوارئ في كل نوبة عمل؟`,
+        options: [
+          `فحص جاهزية الجهاز وشحنه ومطابقة رقم القفل البلاستيكي وتوثيقهما في سجل الفحص`,
+          `الاكتفاء بالنظر إلى العربة من الخارج دون توثيق`,
+          `فصل الجهاز عن الكهرباء تماماً وفحصه مرة واحدة سنوياً`,
+          `فك القفل في بداية كل نوبة لإعادة عد الأدوية`
+        ],
+        correct: 0,
+        rationale: `يتم التحقق اليومي في كل نوبة من سلامة القفل المرقم ومطابقة رقمه، واختبار جاهزية جهاز الصدمات الكهربائية (Test Load) مع توثيق التوقيع والتاريخ في القائمة المخصصة.`
+      },
+      {
+        id: 10,
+        stage: `المرحلة 3: السلامة الجراحية وتعريف المريض`,
+        code: `GAHAR-SUR-10`,
+        question: `ما الشكل والوسيلة المعتمدة لرسم علامة تحديد موضع الجراحة (Surgical Site Marking) قبل دخول غرفة العمليات؟`,
+        options: [
+          `رسم دائرة (⭕) فقط بقلم ثابت لا يزول مع التحضير الجلدي`,
+          `رسم علامة خطأ (X) بقلم رصاص قابل للمسح`,
+          `كتابة الأحرف الأولى على الغطاء الخارجي للسرير`,
+          `وضع شريط لاصق ورقي فوق الملابس`
+        ],
+        correct: 0,
+        rationale: `تُحدد الجهة الجراحية برسم دائرة (⭕) واضحة فقط بواسطة الجراح المنفذ وبمشاركة المريض قبل التخدير باستخدام قلم ثابت مقاوم للتعقيم، وتُمنع علامة (X) تماماً لأنها قد تعني "لا تفتح" أو "هنا".`
+      },
+      {
+        id: 11,
+        stage: `المرحلة 3: السلامة الجراحية وتعريف المريض`,
+        code: `GAHAR-SUR-11`,
+        question: `متى يتم تنفيذ إجراء "الوقت المستقطع" (Time-Out) في غرفة العمليات، ومن يشارك فيه؟`,
+        options: [
+          `مباشرة قبل الشق الجراحي وبمشاركة كامل الفريق الجراحي والتخدير والتمريض`,
+          `بعد انتهاء العملية وإغلاق الجرح في غرفة الإفاقة`,
+          `أثناء حجز المريض في العيادة الخارجية قبل أسبوع`,
+          `ينفذه فني التعقيم بمفرده قبل وصول المريض`
+        ],
+        correct: 0,
+        rationale: `يُجرى الـ Time-Out لحظة التوقف الكامل قبل بدء الإجراء الجراحي مباشرة بمشاركة الجراح وطبيب التخدير وتمريض العمليات للتأكد من: المريض الصحيح، الإجراء الصحيح، والموقع الصحيح.`
+      },
+      {
+        id: 12,
+        stage: `المرحلة 3: السلامة الجراحية وتعريف المريض`,
+        code: `GAHAR-IPSG-12`,
+        question: `ما القاعدة الذهبية للتعريف الصحيح للمريض (IPSG 1) قبل سحب أي عينة دم أو إعطاء أي دواء؟`,
+        options: [
+          `التحقق من معرفين اثنين على الأقل (الاسم الرباعي + رقم الملف أو الرقم القومي) دون الاعتماد على رقم السرير`,
+          `سؤال المريض عن رقم الغرفة والسرير فقط`,
+          `النداء على الاسم الأول للمريض فقط في الممر`,
+          `مطابقة لون الغطاء أو نوع المرض فقط`
+        ],
+        correct: 0,
+        rationale: `يُشترط استخدام معرفين معتمدين (الاسم الكامل للمريض + رقم الملف الطبي أو الرقم القومي/تاريخ الميلاد) ومطابقتهما مع سوار التعريف، ويُمنع استخدام رقم الغرفة أو السرير كمعرف أبداً.`
+      },
+      {
+        id: 13,
+        stage: `المرحلة 3: السلامة الجراحية وتعريف المريض`,
+        code: `GAHAR-BLD-13`,
+        question: `ما المدة الحرجة التي يجب أن يبقى فيها الطاقم الطبي/التمريضي بجانب المريض لمراقبته بدقة عند بدء نقل الدم ومشتقاته؟`,
+        options: [
+          `أول 15 دقيقة من بدء نقل الدم مع قياس العلامات الحيوية`,
+          `آخر 5 دقائق فقط قبل انتهاء الكيس`,
+          `لا يلزم البقاء بجانب المريض بعد تركيب الكانيولا`,
+          `بعد 4 ساعات من انتهاء نقل الكيس`
+        ],
+        correct: 0,
+        rationale: `تظهر معظم التفاعلات التحسسية والانحلالية الحادة لنقل الدم خلال الدقائق الأولى، لذا يلزم التحقق المزدوج بجوار السرير والمراقبة اللصيقة خلال أول 15 دقيقة.`
+      },
+      {
+        id: 14,
+        stage: `المرحلة 4: تقييم المخاطر (القرح، السقوط، VTE)`,
+        code: `GAHAR-RSK-14`,
+        question: `ما المقياسان المعتمدان لتقييم خطر الإصابة بقرح الفراش (Pressure Injuries) لدى البالغين والأطفال على الترتيب؟`,
+        options: [
+          `مقياس Braden للبالغين ومقياس Braden Q للأطفال`,
+          `مقياس Morse للبالغين ومقياس Glasgow للأطفال`,
+          `مقياس Caprini للبالغين ومقياس APGAR للأطفال`,
+          `مقياس Hendrich للبالغين ومقياس Padua للأطفال`
+        ],
+        correct: 0,
+        rationale: `المعيار المعتمد لتقييم خطورة قرح الفراش هو مقياس Braden Scale للمرضى البالغين، ومقياس Braden Q Scale المخصص للفئة العمرية للأطفال.`
+      },
+      {
+        id: 15,
+        stage: `المرحلة 4: تقييم المخاطر (القرح، السقوط، VTE)`,
+        code: `GAHAR-RSK-15`,
+        question: `ما التدخل التمريضي الأساسي المطلوب للمريض المصنف عالي الخطورة للإصابة بقرح الفراش؟`,
+        options: [
+          `تقليب المريض وتغيير وضعيته كل ساعتين على الأقل مع العناية بالجلد والمراتب الهوائية`,
+          `ترك المريض على نفس الوضعية لمدة 12 ساعة لتجنب إزعاجه`,
+          `الاكتفاء بتقليب المريض مرة واحدة أسبوعياً`,
+          `تدليك المناطق الحمراء بعنف باستخدام الكحول المركز`
+        ],
+        correct: 0,
+        rationale: `تقليب المريض عالي الخطورة كل ساعتين بانتظام مع توثيق جدول التقليب وحماية البروزات العظمية يقلل الضغط الموضعي ويمنع تطور قرح الفراش.`
+      },
+      {
+        id: 16,
+        stage: `المرحلة 4: تقييم المخاطر (القرح، السقوط، VTE)`,
+        code: `GAHAR-RSK-16`,
+        question: `ما هي درجة القطع (Cut-off Score) التي تشير إلى خطورة عالية للسقوط لدى البالغين وفق مقياس Hendrich II؟`,
+        options: [
+          `مجموع نقاط ≥ 4`,
+          `مجموع نقاط ≥ 1 فقط`,
+          `مجموع نقاط ≥ 20`,
+          `مجموع نقاط = 0`
+        ],
+        correct: 0,
+        rationale: `في نموذج Hendrich II Fall Risk Model للبالغين، حصول المريض على درجة 4 فأكثر (≥ 4) يعني أنه عالي الخطورة للسقوط ويستوجب تفعيل حزمة الوقاية من السقوط فوراً.`
+      },
+      {
+        id: 17,
+        stage: `المرحلة 4: تقييم المخاطر (القرح، السقوط، VTE)`,
+        code: `GAHAR-RSK-17`,
+        question: `ما المقياس المعتمد لتقييم خطر السقوط لدى الأطفال، وما الدرجة التي تعني ارتفاع خطر السقوط؟`,
+        options: [
+          `مقياس Humpty Dumpty عند حصول الطفل على درجة ≥ 12`,
+          `مقياس Hendrich II عند حصول الطفل على درجة ≥ 2`,
+          `مقياس Braden Q عند حصول الطفل على درجة ≥ 18`,
+          `مقياس Caprini عند حصول الطفل على درجة ≥ 5`
+        ],
+        correct: 0,
+        rationale: `يُستخدم مقياس Humpty Dumpty Fall Risk Scale لتقييم الأطفال، وتُعد النتيجة 12 فأكثر (≥ 12) مؤشراً لارتفاع خطورة السقوط وتطبيق احتياطات الحماية ورفع حواجز السرير.`
+      },
+      {
+        id: 18,
+        stage: `المرحلة 4: تقييم المخاطر (القرح، السقوط، VTE)`,
+        code: `GAHAR-RSK-18`,
+        question: `ما النماذج الأربعة المعتمدة لتقييم خطر الجلطات الوريدية (VTE) وفق الفئة السريرية للمريض؟`,
+        options: [
+          `Caprini (للجراحة)، GENEVA (للباطنة)، Pediatric VTE (للأطفال)، و Obstetric VTE (للحوامل)`,
+          `Braden (للجراحة)، Hendrich (للباطنة)، PASS (للأطفال)، و RACE (للحوامل)`,
+          `SBAR (للجراحة)، LASA (للباطنة)، OVR (للأطفال)، و RCA (للحوامل)`,
+          `نموذج واحد فقط هو Braden Q لجميع المرضى`
+        ],
+        correct: 0,
+        rationale: `تُقيّم الجلطات الوريدية (VTE) بدقة عبر النماذج الأربعة التخصصية: Caprini للحالات الجراحية، GENEVA (أو Padua) لحالات الباطنة، Pediatric VTE للأطفال، و Obstetric VTE للحوامل وما بعد الولادة.`
+      },
+      {
+        id: 19,
+        stage: `المرحلة 4: تقييم المخاطر (القرح، السقوط، VTE)`,
+        code: `GAHAR-RSK-19`,
+        question: `أي فئة من المرضى يُطبق عليها نموذج Caprini لتقييم خطر الجلطات الوريدية (VTE)؟`,
+        options: [
+          `مرضى الجراحة والعمليات الجراحية`,
+          `الأطفال حديثو الولادة في الحضانات فقط`,
+          `مرضى العيادات الخارجية لطب الأسنان فقط`,
+          `حالات الإسهال البكتيري المعزولة`
+        ],
+        correct: 0,
+        rationale: `نموذج Caprini Score مخصص لحساب درجات خطورة الإصابة بالجلطات الوريدية العميقة والانصمام الرئوي لمرضى الجراحة لتحديد الحاجة للوقاية الدوائية أو الميكانيكية.`
+      },
+      {
+        id: 20,
+        stage: `المرحلة 5: مكافحة العدوى وسلامة الحقن والتوصيلات`,
+        code: `GAHAR-IPC-20`,
+        question: `ما هي الطريقة الوحيدة الصحيحة والمدة المعتمدة لنظافة الأيدي عند التعامل مع مريض يعاني من إسهال المطثية العسيرة (Clostridium difficile)؟`,
+        options: [
+          `غسل الأيدي بالماء والصابون لمدة 40–60 ثانية (ولا يُغني مطهر الكحول)`,
+          `فرك الأيدي بمطهر الكحول لمدة 10 ثوانٍ فقط`,
+          `شطف الأيدي بالماء البارد بدون صابون`,
+          `ارتداء القفازات دون غسل الأيدي بعدها`
+        ],
+        correct: 0,
+        rationale: `بكتيريا Clostridium difficile تُكوّن أبواغاً مقاومة للكحول؛ لذا يُلزم غسل الأيدي ميكانيكياً بالماء والصابون لمدة 40 إلى 60 ثانية لإزالة الأبواغ.`
+      },
+      {
+        id: 21,
+        stage: `المرحلة 5: مكافحة العدوى وسلامة الحقن والتوصيلات`,
+        code: `GAHAR-IPC-21`,
+        question: `ما المدة القياسية لفرك الأيدي بالمطهر الكحولي (Alcohol Hand Rub) عند عدم وجود اتساخ ظاهر أو أبواغ بكتيرية؟`,
+        options: [
+          `من 20 إلى 30 ثانية حتى جفاف اليدين تماماً`,
+          `من 3 إلى 5 ثوانٍ فقط`,
+          `دقيقتين متواصلتين بالفرشاة`,
+          `5 دقائق قبل كل قياس حرارة`
+        ],
+        correct: 0,
+        rationale: `وفق إرشادات منظمة الصحة العالمية ومعايير مكافحة العدوى، تستغرق عملية الفرك الصحيحة بالمطهر الكحولي 20–30 ثانية لتغطية كامل أسطح اليدين.`
+      },
+      {
+        id: 22,
+        stage: `المرحلة 5: مكافحة العدوى وسلامة الحقن والتوصيلات`,
+        code: `GAHAR-IPC-22`,
+        question: `ما القاعدة الإلزامية للتخلص من الإبر والأدوات الحادة بعد استخدامها لتفادي الوخز المهني؟`,
+        options: [
+          `التخلص الفوري في صندوق الأمان بدون إعادة تغطية الإبرة (No Recapping) واستبداله عند امتلاء 3/4 الصندوق`,
+          `إعادة تغطية الإبرة بكلتا اليدين قبل وضعها في كيس النفايات العادي`,
+          `ثني الإبرة أو كسرها يدوياً لتقليل حجمها`,
+          `ملء صندوق الأمان حتى 100% من حافته العليا قبل إغلاقه`
+        ],
+        correct: 0,
+        rationale: `تمنع سياسة مكافحة العدوى إعادة تغطية الإبر (No Recapping) قطعياً، ويجب إلقاؤها فوراً في حاوية الأدوات الحادة المقاومة للثقب وإغلاق الحاوية عند بلوغ علامة ثلاثة أرباع (3/4).`
+      },
+      {
+        id: 23,
+        stage: `المرحلة 5: مكافحة العدوى وسلامة الحقن والتوصيلات`,
+        code: `GAHAR-SAF-23`,
+        question: `كيف يتم تنفيذ سياسة تتبع التوصيلات والأنابيب الطبية (Line Tracing) لمنع توصيل الأدوية في المسار الخاطئ، وما دلالة اللون الأحمر؟`,
+        options: [
+          `تتبع المسار يدوياً من المصدر للمريض قبل الإعطاء، وتمييز التوصيلات الشريانية/عالية الخطورة باللون الأحمر`,
+          `استخدام اللون الأحمر لتزيين جميع وصلات التغذية المعوية والأكسجين`,
+          `ترك الوصلات تتشابك دون ملصقات تعريفية والاعتماد على التخمين`,
+          `إزالة جميع بطاقات التعريف الملونة عن القساطر`
+        ],
+        correct: 0,
+        rationale: `تتبع التوصيلات (Line Tracing) من كيس المحلول أو المضخة حتى موضع دخوله للمريض يمنع أخطاء المسار (Wrong Route)، ويُخصص اللون الأحمر لتمييز الخطوط الشريانية والتوصيلات الحرجة لمنع الحقن الوريدي الخاطئ فيها.`
+      },
+      {
+        id: 24,
+        stage: `المرحلة 5: مكافحة العدوى وسلامة الحقن والتوصيلات`,
+        code: `GAHAR-MED-24`,
+        question: `ما الإجراء الصحيح لحفظ وإعطاء الأدوية عالية الخطورة (High-Alert Medications) مثل البوتاسيوم المركز والأنسولين؟`,
+        options: [
+          `حفظها في أماكن مقفلة ومعلمة بوضوح، إزالة المركزات من الأرفف العامة، وإجراء التحقق المزدوج المستقل`,
+          `وضعها بجوار المسكنات العادية لسهولة الوصول إليها`,
+          `تحضيرها بدون ملصق تعريفي أو مراجعة من زميل آخر`,
+          `تخزين البوتاسيوم المركز غير المخفف في عربة الغيارات اليومية`
+        ],
+        correct: 0,
+        rationale: `تتطلب الأدوية عالية الخطورة فصلها في خزائن مؤمنة ومميزة بملصقات تحذيرية، وسحب الإلكتروليتات المركزة من وحدات التمريض العامة، وتطبيق التحقق المزدوج المستقل (Independent Double Check).`
+      },
+      {
+        id: 25,
+        stage: `المرحلة 6: السلامة البيئية والحرائق والسياسات العامة`,
+        code: `GAHAR-FMS-25`,
+        question: `ما الترتيب الصحيح لخطوات الاستجابة الأولية للحريق وفق بروتوكول RACE المعتمد؟`,
+        options: [
+          `إنقاذ المرضى (Rescue)، إطلاق الإنذار (Alarm)، احتواء الحريق (Confine)، ثم الإطفاء/الإخلاء (Extinguish)`,
+          `الإطفاء أولاً قبل إبعاد المرضى أو إطلاق الإنذار`,
+          `فتح جميع النوافذ والأبواب للتهوية قبل إبلاغ الأمن`,
+          `جمع الملفات الورقية أولاً وترك الإنذار للنهاية`
+        ],
+        correct: 0,
+        rationale: `يرمز بروتوكول RACE إلى: R (Rescue إبعاد/إنقاذ من في خطر)، A (Alarm تفعيل الإنذار وإبلاغ الطوارئ)، C (Confine إغلاق الأبواب لاحتواء الدخان والنار)، E (Extinguish/Evacuate المكافحة أو الإخلاء).`
+      },
+      {
+        id: 26,
+        stage: `المرحلة 6: السلامة البيئية والحرائق والسياسات العامة`,
+        code: `GAHAR-FMS-26`,
+        question: `ما هي الخطوات الأربع الصحيحة لاستخدام طفاية الحريق اليدوية وفق بروتوكول PASS؟`,
+        options: [
+          `سحب مسمار الأمان (Pull)، التوجيه لقاعدة اللهب (Aim)، الضغط على المقبض (Squeeze)، والتحريك أفقياً (Sweep)`,
+          `التوجيه لأعلى الدخان، الضغط المتقطع، ثم سحب المسمار بعد الانتهاء`,
+          `رش الطفاية عشوائياً في الهواء من مسافة 15 متراً`,
+          `استخدام الماء مباشرة على حرائق اللوحات الكهربائية`
+        ],
+        correct: 0,
+        rationale: `بروتوكول PASS يعني: P (Pull سحب تيلة الأمان)، A (Aim توجيه الفوهة نحو قاعدة اللهب وليس أعلاه)، S (Squeeze الضغط على الذراع)، S (Sweep المسح يميناً ويساراً).`
+      },
+      {
+        id: 27,
+        stage: `المرحلة 6: السلامة البيئية والحرائق والسياسات العامة`,
+        code: `GAHAR-DOC-27`,
+        question: `عند اكتشاف خطأ كتابي في الملف الطبي الورقي للمريض، ما الطريقة المعتمدة لتصحيحه؟`,
+        options: [
+          `رسم خط أفقي واحد فوق الكلمة بحيث تبقى مقروءة مع كتابة التصحيح والتوقيع والتاريخ والساعة`,
+          `طمس الكلمة تماماً بمزيل الكتابة الأبيض (Corrector)`,
+          `تمزيق الصفحة كاملة وإعادة كتابتها بدون إشارة`,
+          `تظليل السطر بقلم أسود سميك لإخفاء النص الأصلي`
+        ],
+        correct: 0,
+        rationale: `يُمنع الطمس أو المزيل أو تمزيق صفحات السجل الطبي؛ التصحيح القانوني والاعتمادي يكون بخط واحد فقط لا يحجب النص الأصلي مع تدوين الصواب وتوقيع المحرر والوقت.`
+      },
+      {
+        id: 28,
+        stage: `المرحلة 6: السلامة البيئية والحرائق والسياسات العامة`,
+        code: `GAHAR-DOC-28`,
+        question: `لماذا تمنع سياسة المستشفى استخدام بعض الاختصارات الطبية (Do-Not-Use Abbreviations) مثل كتابة حرف U بدلاً من كلمة Units؟`,
+        options: [
+          `لأن حرف U قد يُقرأ بالخطأ كرقم 0 أو 4 مما يضاعف جرعة الأنسولين أو الدواء عشرات المرات`,
+          `لأنها تستهلك وقتاً أطول في الكتابة اليدوية`,
+          `لأغراض جمالية تتعلق بتنسيق الخط فقط`,
+          `يُسمح بكتابتها في وصفات الأطفال دون البالغين`
+        ],
+        correct: 0,
+        rationale: `الاختصارات الخطرة مثل U أو IU أو QD تسبب أخطاء دوائية قاتلة (مثل قراءة 4U كـ 40 وحدة أنسولين)، لذا يجب كتابة الكلمة كاملة "Units".`
+      },
+      {
+        id: 29,
+        stage: `المرحلة 6: السلامة البيئية والحرائق والسياسات العامة`,
+        code: `GAHAR-QPS-29`,
+        question: `ما الغرض الأساسي من الإبلاغ عن الأحداث العارضة والأخطاء الوشيكة (OVR / Near Miss) ضمن ثقافة السلامة العادلة؟`,
+        options: [
+          `تحليل الأسباب الجذرية للنظام (RCA) وتطوير العمليات لمنع تكرار الخطأ وليس لمعاقبة الأفراد`,
+          `توقيع جزاء مالي فوري على الموظف المُبلِّغ وإغلاق التقرير`,
+          `إخفاء الحوادث البسيطة عن إدارة الجودة للحفاظ على المظهر العام`,
+          `تأجيل الإبلاغ لنهاية العام المالي`
+        ],
+        correct: 0,
+        rationale: `تتبنى إدارة الجودة في مستشفى القنطرة شرق المركزي ثقافة السلامة العادلة (Just Culture)؛ الهدف من نموذج OVR هو التعلم المؤسسي ومعالجة ثغرات النظام لمنع تكرار الحوادث.`
+      }
+    ];
+
+    const DEPARTMENTS_LIST = [
+      `الطوارئ والاستقبال`,
+      `الرعاية المركزة`,
+      `العمليات والتعقيم`,
+      `الأقسام الداخلية (باطنة/جراحة)`,
+      `النساء والتوليد`,
+      `الأطفال والحضانات`,
+      `الغسيل الكلوي`,
+      `المعمل وبنك الدم`,
+      `الصيدلية الإكلينيكية`,
+      `الأشعة التشخيصية`,
+      `مكافحة العدوى والجودة`,
+      `الإدارة والخدمات المساندة`
+    ];
+
+    let appState = {
+      activeView: `arena`,
+      employee: {
+        name: ``,
+        department: ``,
+        role: ``
+      },
+      currentIdx: 0,
+      answers: {},         // { [questionId]: selectedIndex }
+      countedQuestions: {}, // { [questionId]: true } prevents double counting stats
+      completedAttemptSaved: false,
+      staffRecords: [],    // [{ id, name, department, role, score, total, pct, dateISO, dateLabel }]
+      trainingNeeds: [],   // [{ id, name, department, role, urgency, domain, text, dateLabel }]
+      questionStats: {}    // { [questionId]: { attempts: number, wrong: number } }
+    };
+
+    let directorUnlocked = false;
+    let missedChartInstance = null;
+
+    function getCompletedCount() {
+      return Object.keys(appState.answers).length;
+    }
+
+    function getCorrectCount() {
+      let score = 0;
+      for (let i = 0; i < QUESTIONS.length; i += 1) {
+        const q = QUESTIONS[i];
+        if (appState.answers[q.id] === q.correct) {
+          score += 1;
+        }
+      }
+      return score;
+    }
+
+    function getStreakCount() {
+      let streak = 0;
+      for (let i = 0; i < QUESTIONS.length; i += 1) {
+        const q = QUESTIONS[i];
+        if (appState.answers[q.id] === undefined) break;
+        if (appState.answers[q.id] === q.correct) {
+          streak += 1;
+        } else {
+          streak = 0;
+        }
+      }
+      return streak;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Silent safeguard if payload/host rejects
+        }
+      }
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function switchView(viewName) {
+      appState.activeView = viewName;
+
+      const viewArena = document.getElementById(`view-arena`);
+      const viewHub = document.getElementById(`view-hub`);
+      const viewDirector = document.getElementById(`view-director`);
+
+      const tabArena = document.getElementById(`tab-arena`);
+      const tabHub = document.getElementById(`tab-hub`);
+      const tabDirector = document.getElementById(`tab-director`);
+
+      if (viewArena) viewArena.classList.toggle(`is-hidden`, viewName !== `arena`);
+      if (viewHub) viewHub.classList.toggle(`is-hidden`, viewName !== `hub`);
+      if (viewDirector) viewDirector.classList.toggle(`is-hidden`, viewName !== `director`);
+
+      if (tabArena) tabArena.classList.toggle(`is-active`, viewName === `arena`);
+      if (tabHub) tabHub.classList.toggle(`is-active`, viewName === `hub`);
+      if (tabDirector) tabDirector.classList.toggle(`is-active`, viewName === `director`);
+
+      if (viewName === `hub`) {
+        renderLeaderboard();
+      } else if (viewName === `director`) {
+        renderDirectorGateOrDashboard();
+      }
+      persistState();
+    }
+
+    function saveEmployeeProfile(event) {
+      if (event) event.preventDefault();
+      const nameInput = document.getElementById(`emp-name`);
+      const deptSelect = document.getElementById(`emp-dept`);
+      const roleSelect = document.getElementById(`emp-role`);
+      const msgEl = document.getElementById(`onboarding-msg`);
+
+      if (!nameInput || !deptSelect || !roleSelect) return;
+
+      const name = nameInput.value.trim();
+      const dept = deptSelect.value.trim();
+      const role = roleSelect.value.trim();
+
+      if (!name || !dept || !role) {
+        if (msgEl) {
+          msgEl.className = `inline-msg is-error`;
+          msgEl.textContent = `يرجى استكمال الاسم والقسم والتصنيف الوظيفي قبل المتابعة.`;
+        }
+        return;
+      }
+
+      appState.employee = { name: name, department: dept, role: role };
+      if (msgEl) {
+        msgEl.className = `inline-msg is-success`;
+        msgEl.textContent = `تم اعتماد بطاقة المتسابق: ${name} (${dept}). يمكنك الآن استكمال التحدي.`;
+      }
+      updateProfileBadge();
+      persistState();
+    }
+
+    function updateProfileBadge() {
+      const badge = document.getElementById(`session-status-badge`);
+      if (!badge) return;
+      if (appState.employee && appState.employee.name) {
+        badge.textContent = `${appState.employee.name} · ${appState.employee.department}`;
+      } else {
+        badge.textContent = `جاهز للبدء`;
+      }
+    }
+
+    function renderStandardsMatrix() {
+      const matrix = document.getElementById(`standards-matrix`);
+      if (!matrix) return;
+
+      const answeredCount = getCompletedCount();
+      let html = ``;
+      for (let i = 0; i < QUESTIONS.length; i += 1) {
+        const q = QUESTIONS[i];
+        const ans = appState.answers[q.id];
+        const isCurrent = i === appState.currentIdx;
+        const canVisit = ans !== undefined || i <= answeredCount;
+
+        let cls = `std-node`;
+        if (isCurrent) cls += ` is-current`;
+        else if (ans === q.correct) cls += ` is-correct`;
+        else if (ans !== undefined) cls += ` is-wrong`;
+
+        html += `<button type="button" class="${cls}" ${canVisit ? `` : `disabled`} onclick="jumpToQuestion(${i})" aria-label="السؤال ${i + 1}">${i + 1}</button>`;
+      }
+      matrix.innerHTML = html;
+    }
+
+    function jumpToQuestion(idx) {
+      const answeredCount = getCompletedCount();
+      if (idx < 0 || idx >= QUESTIONS.length) return;
+      const targetQ = QUESTIONS[idx];
+      if (appState.answers[targetQ.id] === undefined && idx > answeredCount) {
+        return;
+      }
+      appState.currentIdx = idx;
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function updateKPIs() {
+      const answered = getCompletedCount();
+      const score = getCorrectCount();
+      const streak = getStreakCount();
+      const accuracy = answered > 0 ? Math.round((score / answered) * 100) : 0;
+
+      const elScore = document.getElementById(`kpi-score`);
+      const elAns = document.getElementById(`kpi-answered`);
+      const elStreak = document.getElementById(`kpi-streak`);
+      const elAcc = document.getElementById(`kpi-accuracy`);
+      const elFill = document.getElementById(`challenge-progress-fill`);
+      const elHeaderPill = document.getElementById(`header-progress-pill`);
+
+      if (elScore) elScore.textContent = `${score} / ${QUESTIONS.length}`;
+      if (elAns) elAns.textContent = `${answered} / ${QUESTIONS.length}`;
+      if (elStreak) elStreak.textContent = String(streak);
+      if (elAcc) elAcc.textContent = `${accuracy}%`;
+      if (elFill) elFill.style.width = `${Math.round((answered / QUESTIONS.length) * 100)}%`;
+      if (elHeaderPill) {
+        elHeaderPill.innerHTML = `<i data-lucide="bookmark-check" aria-hidden="true"></i><span>التقدم محفوظ (${answered}/${QUESTIONS.length})</span>`;
+      }
+    }
+
+    function renderCurrentQuestion() {
+      const q = QUESTIONS[appState.currentIdx];
+      if (!q) return;
+
+      const stdBadge = document.getElementById(`q-std-badge`);
+      const stageBadge = document.getElementById(`q-stage-badge`);
+      const qText = document.getElementById(`q-text`);
+      const qOptions = document.getElementById(`q-options`);
+      const rationaleBox = document.getElementById(`q-rationale`);
+      const rationaleTitle = document.getElementById(`q-rationale-title`);
+      const rationaleBody = document.getElementById(`q-rationale-body`);
+      const btnPrev = document.getElementById(`btn-prev-q`);
+      const btnNext = document.getElementById(`btn-next-q`);
+      const btnNextLabel = document.getElementById(`btn-next-label`);
+      const lockHint = document.getElementById(`progression-lock-hint`);
+
+      if (stdBadge) stdBadge.textContent = `المعيار ${appState.currentIdx + 1} من ${QUESTIONS.length} · ${q.code}`;
+      if (stageBadge) stageBadge.textContent = q.stage;
+      if (qText) qText.textContent = q.question;
+
+      const chosenIdx = appState.answers[q.id];
+      const hasAnswered = chosenIdx !== undefined;
+      const letters = [`أ`, `ب`, `ج`, `د`];
+
+      if (qOptions) {
+        let optHtml = ``;
+        for (let i = 0; i < q.options.length; i += 1) {
+          let cls = `option-btn`;
+          if (hasAnswered) {
+            if (i === q.correct) cls += ` is-correct`;
+            else if (i === chosenIdx) cls += ` is-wrong`;
+          }
+          optHtml += `
+            <button type="button" class="${cls}" ${hasAnswered ? `disabled` : ``} onclick="selectAnswer(${i})">
+              <span class="option-letter">${letters[i]}</span>
+              <span>${q.options[i]}</span>
+            </button>
+          `;
+        }
+        qOptions.innerHTML = optHtml;
+      }
+
+      if (rationaleBox && rationaleTitle && rationaleBody) {
+        if (hasAnswered) {
+          const isRight = chosenIdx === q.correct;
+          rationaleBox.className = `rationale-box ${isRight ? `is-correct` : `is-wrong`}`;
+          rationaleTitle.textContent = isRight
+            ? `✓ إجابة دقيقة ومطابقة لمعايير الاعتماد`
+            : `✕ إجابة غير صحيحة — راجع المعيار المعتمد أدناه`;
+          rationaleTitle.style.color = isRight ? `var(--positive)` : `var(--error)`;
+          rationaleBody.textContent = q.rationale;
+        } else {
+          rationaleBox.className = `rationale-box is-hidden`;
+        }
+      }
+
+      if (btnPrev) btnPrev.disabled = appState.currentIdx === 0;
+
+      // Progression Lock Enforcement: Next button stays locked until current question is answered
+      if (btnNext) {
+        btnNext.disabled = !hasAnswered;
+      }
+      if (btnNextLabel) {
+        btnNextLabel.textContent = appState.currentIdx === QUESTIONS.length - 1
+          ? `إنهاء التحدي وإصدار الشهادة`
+          : `السؤال التالي`;
+      }
+      if (lockHint) {
+        lockHint.classList.toggle(`is-hidden`, hasAnswered);
+      }
+
+      updateKPIs();
+      renderStandardsMatrix();
+      renderCertificateIfComplete();
+      refreshIcons();
+    }
+
+    function selectAnswer(optIdx) {
+      const q = QUESTIONS[appState.currentIdx];
+      if (!q) return;
+
+      // Auto-warn gently if profile empty, yet never block answering; encourage saving name
+      if (!appState.employee.name) {
+        const empNameEl = document.getElementById(`emp-name`);
+        const empDeptEl = document.getElementById(`emp-dept`);
+        const empRoleEl = document.getElementById(`emp-role`);
+        if (empNameEl && empNameEl.value.trim()) {
+          appState.employee.name = empNameEl.value.trim();
+        }
+        if (empDeptEl && empDeptEl.value) {
+          appState.employee.department = empDeptEl.value;
+        }
+        if (empRoleEl && empRoleEl.value) {
+          appState.employee.role = empRoleEl.value;
+        }
+      }
+
+      if (appState.answers[q.id] !== undefined) return;
+
+      appState.answers[q.id] = optIdx;
+
+      if (!appState.countedQuestions[q.id]) {
+        appState.countedQuestions[q.id] = true;
+        if (!appState.questionStats[q.id]) {
+          appState.questionStats[q.id] = { attempts: 0, wrong: 0 };
+        }
+        appState.questionStats[q.id].attempts += 1;
+        if (optIdx !== q.correct) {
+          appState.questionStats[q.id].wrong += 1;
+        }
+      }
+
+      if (getCompletedCount() === QUESTIONS.length && !appState.completedAttemptSaved) {
+        finalizeCompletedAttempt();
+      }
+
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function goPrevQuestion() {
+      if (appState.currentIdx > 0) {
+        appState.currentIdx -= 1;
+        renderCurrentQuestion();
+        persistState();
+      }
+    }
+
+    function goNextQuestion() {
+      const q = QUESTIONS[appState.currentIdx];
+      if (!q || appState.answers[q.id] === undefined) return; // Progression Lock guard
+
+      if (appState.currentIdx < QUESTIONS.length - 1) {
+        appState.currentIdx += 1;
+        renderCurrentQuestion();
+        persistState();
+      } else {
+        finalizeCompletedAttempt();
+        renderCertificateIfComplete();
+        const certPanel = document.getElementById(`certificate-panel`);
+        if (certPanel) {
+          certPanel.scrollIntoView({ behavior: `smooth`, block: `start` });
+        }
+      }
+    }
+
+    function finalizeCompletedAttempt() {
+      if (appState.completedAttemptSaved) return;
+      appState.completedAttemptSaved = true;
+
+      const score = getCorrectCount();
+      const total = QUESTIONS.length;
+      const pct = Math.round((score / total) * 100);
+      const now = new Date();
+      const dateLabel = now.toLocaleDateString(`ar-EG`, {
+        year: `numeric`,
+        month: `short`,
+        day: `numeric`
+      });
+
+      const empName = appState.employee.name || `متسابق غير مسمى`;
+      const empDept = appState.employee.department || `غير محدد`;
+      const empRole = appState.employee.role || `كادر صحي`;
+
+      appState.staffRecords.unshift({
+        id: `rec_${Date.now()}`,
+        name: empName,
+        department: empDept,
+        role: empRole,
+        score: score,
+        total: total,
+        pct: pct,
+        dateISO: now.toISOString(),
+        dateLabel: dateLabel
+      });
+
+      persistState();
+    }
+
+    function renderCertificateIfComplete() {
+      const certPanel = document.getElementById(`certificate-panel`);
+      if (!certPanel) return;
+
+      const completed = getCompletedCount() === QUESTIONS.length;
+      certPanel.classList.toggle(`is-hidden`, !completed);
+      if (!completed) return;
+
+      const score = getCorrectCount();
+      const pct = Math.round((score / QUESTIONS.length) * 100);
+      let grade = `يحتاج مراجعة وتدريب`;
+      if (pct >= 90) grade = `امتياز معتمد (بطل جهار)`;
+      else if (pct >= 80) grade = `اجتياز متميز`;
+      else if (pct >= 65) grade = `اجتياز مقبول`;
+
+      const certName = document.getElementById(`cert-name`);
+      const certDeptRole = document.getElementById(`cert-dept-role`);
+      const certScore = document.getElementById(`cert-score`);
+      const certPct = document.getElementById(`cert-pct`);
+      const certGrade = document.getElementById(`cert-grade`);
+      const certDate = document.getElementById(`cert-date`);
+
+      if (certName) certName.textContent = appState.employee.name || `متسابق مستشفى القنطرة شرق المركزي`;
+      if (certDeptRole) {
+        const d = appState.employee.department || `القسم غير محدد`;
+        const r = appState.employee.role || `كادر طبي/إداري`;
+        certDeptRole.textContent = `${r} — قسم ${d}`;
+      }
+      if (certScore) certScore.textContent = `${score} / ${QUESTIONS.length}`;
+      if (certPct) certPct.textContent = `${pct}%`;
+      if (certGrade) certGrade.textContent = grade;
+      if (certDate) {
+        certDate.textContent = new Date().toLocaleDateString(`ar-EG`, {
+          year: `numeric`,
+          month: `long`,
+          day: `numeric`
+        });
+      }
+    }
+
+    function printCertificate() {
+      window.print();
+    }
+
+    function exportEmployeeResult() {
+      const score = getCorrectCount();
+      const pct = Math.round((score / QUESTIONS.length) * 100);
+      const name = appState.employee.name || `غير محدد`;
+      const dept = appState.employee.department || `غير محدد`;
+      const role = appState.employee.role || `غير محدد`;
+      const content = [
+        `مستشفى القنطرة شرق المركزي - إدارة الجودة وسلامة المرضى`,
+        `البرنامج التفاعلي: قد التحدي مع جهار (GAHAR / ESR)`,
+        `إشراف: مس شيماء عبدالفتاح علي همام - Quality Management Director`,
+        `--------------------------------------------------`,
+        `الاسم: ${name}`,
+        `القسم: ${dept}`,
+        `التصنيف الوظيفي: ${role}`,
+        `الدرجة: ${score} / ${QUESTIONS.length} (${pct}%)`,
+        `التاريخ: ${new Date().toLocaleString(`ar-EG`)}`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `GAHAR_Challenge_Result.txt`
+        });
+      }
+    }
+
+    function retakeChallenge(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `اضغط مرة أخرى لتأكيد بدء محاولة جديدة`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>بدء محاولة جديدة</span>`;
+      }
+      appState.currentIdx = 0;
+      appState.answers = {};
+      appState.countedQuestions = {};
+      appState.completedAttemptSaved = false;
+      renderCurrentQuestion();
+      persistState();
+    }
+
+    function submitTrainingNeed(event) {
+      if (event) event.preventDefault();
+      const urgencyEl = document.getElementById(`need-urgency`);
+      const domainEl = document.getElementById(`need-topic-domain`);
+      const textEl = document.getElementById(`need-open-text`);
+      const msgEl = document.getElementById(`need-submit-msg`);
+
+      if (!urgencyEl || !textEl) return;
+
+      const urgency = urgencyEl.value.trim();
+      const domain = domainEl ? domainEl.value : `عام`;
+      const text = textEl.value.trim();
+
+      if (!urgency || text.length < 4) {
+        if (msgEl) {
+          msgEl.className = `inline-msg is-error`;
+          msgEl.textContent = `يرجى تحديد درجة الاحتياج وكتابة احتياجك التدريبي بوضوح.`;
+        }
+        return;
+      }
+
+      const empNameEl = document.getElementById(`emp-name`);
+      const empDeptEl = document.getElementById(`emp-dept`);
+      const empRoleEl = document.getElementById(`emp-role`);
+
+      const name = appState.employee.name || (empNameEl ? empNameEl.value.trim() : ``) || `موظف غير مسجل الاسم`;
+      const dept = appState.employee.department || (empDeptEl ? empDeptEl.value : ``) || `غير محدد`;
+      const role = appState.employee.role || (empRoleEl ? empRoleEl.value : ``) || `كادر صحي`;
+
+      appState.trainingNeeds.unshift({
+        id: `need_${Date.now()}`,
+        name: name,
+        department: dept,
+        role: role,
+        urgency: urgency,
+        domain: domain,
+        text: text,
+        dateLabel: new Date().toLocaleDateString(`ar-EG`, {
+          year: `numeric`,
+          month: `short`,
+          day: `numeric`
+        })
+      });
+
+      textEl.value = ``;
+      urgencyEl.value = ``;
+
+      if (msgEl) {
+        msgEl.className = `inline-msg is-success`;
+        msgEl.textContent = `✓ تم تسجيل احتياجك التدريبي وإرساله مباشرة لبوابة مس شيماء عبدالفتاح.`;
+      }
+
+      persistState();
+      if (directorUnlocked) {
+        renderDirectorNeeds();
+        renderDirectorKPIs();
+      }
+    }
+
+    function openDriveResource(key) {
+      const res = DRIVE_LINKS[key];
+      if (!res) return;
+
+      let copied = false;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(res.url).catch(function () {});
+        copied = true;
+      }
+
+      const sidebarMsg = document.getElementById(`sidebar-copy-msg`);
+      if (sidebarMsg) {
+        sidebarMsg.textContent = `تم نسخ رابط ${key === `policies` ? `السياسات المعتمدة` : `دليل ESR / GSR`}: ${res.url}`;
+      }
+
+      const drawer = document.getElementById(`resource-drawer`);
+      const dTitle = document.getElementById(`drawer-title`);
+      const dStatus = document.getElementById(`drawer-copy-status`);
+      const dUrl = document.getElementById(`drawer-url-display`);
+      const dPoints = document.getElementById(`drawer-points`);
+
+      if (appState.activeView !== `hub`) {
+        switchView(`hub`);
+      }
+
+      if (drawer) drawer.classList.remove(`is-hidden`);
+      if (dTitle) dTitle.textContent = res.title;
+      if (dStatus) dStatus.textContent = copied ? `✓ تم نسخ الرابط المباشر إلى الحافظة` : `الرابط المباشر جاهز للنسخ`;
+      if (dUrl) dUrl.textContent = res.url;
+      if (dPoints) {
+        dPoints.innerHTML = res.points.map(function (p) {
+          return `<li>${p}</li>`;
+        }).join(``);
+      }
+
+      const fb = document.getElementById(key === `policies` ? `feedback-policies` : `feedback-esr`);
+      if (fb) fb.textContent = `✓ تم نسخ الرابط واستعراض الدليل أدناه`;
+    }
+
+    function closeResourceDrawer() {
+      const drawer = document.getElementById(`resource-drawer`);
+      if (drawer) drawer.classList.add(`is-hidden`);
+    }
+
+    function renderLeaderboard() {
+      const container = document.getElementById(`leaderboard-container`);
+      const countBadge = document.getElementById(`leaderboard-count-badge`);
+      if (!container) return;
+
+      const records = appState.staffRecords.slice().sort(function (a, b) {
+        return b.score - a.score;
+      });
+      if (countBadge) countBadge.textContent = `${records.length} مشارك مُقيّم`;
+
+      if (records.length === 0) {
+        container.innerHTML = `
+          <div class="empty-state">
+            <p style="margin: 0 0 var(--space-sm); font-weight: 700; color: var(--on-surface);">لم تُسجل نتائج مكتملة بعد على هذا الجهاز</p>
+            <p style="margin: 0 0 var(--space-md);">بمجرد إتمام أول موظف لتحدي الـ 29 معياراً، ستظهر نتيجته وترتيبه تلقائياً هنا وفي بوابة مديرة الجودة.</p>
+            <button type="button" class="btn btn-primary" onclick="switchView('arena')">ابدأ التحدي الآن</button>
+          </div>
+        `;
+        return;
+      }
+
+      let rows = ``;
+      for (let i = 0; i < records.length; i += 1) {
+        const r = records[i];
+        const badgeCls = r.pct >= 80 ? `pill-mint` : (r.pct >= 65 ? `pill-gold` : `pill-error`);
+        rows += `
+          <tr>
+            <td class="num-cell">#${i + 1}</td>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td>${escapeHtml(r.department)}</td>
+            <td>${escapeHtml(r.role)}</td>
+            <td class="num-cell">${r.score} / ${r.total}</td>
+            <td class="num-cell"><span class="pill-badge ${badgeCls}">${r.pct}%</span></td>
+            <td class="num-cell">${escapeHtml(r.dateLabel)}</td>
+          </tr>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الترتيب</th>
+                <th>الاسم</th>
+                <th>القسم</th>
+                <th>التصنيف</th>
+                <th>الدرجة</th>
+                <th>النسبة</th>
+                <th>التاريخ</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function submitDirectorLogin(event) {
+      if (event) event.preventDefault();
+      const pinInput = document.getElementById(`director-pin-input`);
+      const errorEl = document.getElementById(`director-pin-error`);
+      if (!pinInput) return;
+
+      if (pinInput.value.trim() === `2542`) {
+        directorUnlocked = true;
+        pinInput.value = ``;
+        if (errorEl) errorEl.textContent = ``;
+        renderDirectorGateOrDashboard();
+      } else {
+        if (errorEl) {
+          errorEl.textContent = `رمز الدخول غير صحيح. الوصول مقتصر على مديرة إدارة الجودة فقط.`;
+        }
+      }
+    }
+
+    function lockDirectorPortal() {
+      directorUnlocked = false;
+      renderDirectorGateOrDashboard();
+    }
+
+    function renderDirectorGateOrDashboard() {
+      const loginCard = document.getElementById(`director-login-card`);
+      const dash = document.getElementById(`director-dashboard`);
+      if (loginCard) loginCard.classList.toggle(`is-hidden`, directorUnlocked);
+      if (dash) dash.classList.toggle(`is-hidden`, !directorUnlocked);
+
+      if (directorUnlocked) {
+        populateDepartmentFilters();
+        renderDirectorKPIs();
+        renderMissedStandardsChart();
+        renderDirectorTables();
+        renderDirectorNeeds();
+        refreshIcons();
+      }
+    }
+
+    function populateDepartmentFilters() {
+      const staffSel = document.getElementById(`dir-filter-dept`);
+      const needsSel = document.getElementById(`dir-needs-dept`);
+      const opts = `<option value="ALL">جميع الأقسام</option>` + DEPARTMENTS_LIST.map(function (d) {
+        return `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`;
+      }).join(``);
+
+      if (staffSel && staffSel.options.length <= 1) staffSel.innerHTML = opts;
+      if (needsSel && needsSel.options.length <= 1) needsSel.innerHTML = opts;
+    }
+
+    function renderDirectorKPIs() {
+      const records = appState.staffRecords;
+      const totalStaff = records.length;
+      const avgPct = totalStaff > 0
+        ? Math.round(records.reduce(function (sum, r) { return sum + r.pct; }, 0) / totalStaff)
+        : 0;
+      const passCount = records.filter(function (r) { return r.pct >= 80; }).length;
+      const passRate = totalStaff > 0 ? Math.round((passCount / totalStaff) * 100) : 0;
+
+      const kStaff = document.getElementById(`dir-kpi-staff`);
+      const kAvg = document.getElementById(`dir-kpi-avg`);
+      const kPass = document.getElementById(`dir-kpi-pass`);
+      const kNeeds = document.getElementById(`dir-kpi-needs`);
+
+      if (kStaff) kStaff.textContent = String(totalStaff);
+      if (kAvg) kAvg.textContent = `${avgPct}%`;
+      if (kPass) kPass.textContent = `${passRate}%`;
+      if (kNeeds) kNeeds.textContent = String(appState.trainingNeeds.length);
+    }
+
+    function renderMissedStandardsChart() {
+      const listEl = document.getElementById(`missed-standards-list`);
+      const canvas = document.getElementById(`missed-standards-chart`);
+      const wrap = document.getElementById(`missed-chart-wrap`);
+
+      const statsArr = QUESTIONS.map(function (q) {
+        const st = appState.questionStats[q.id] || { attempts: 0, wrong: 0 };
+        const errorRate = st.attempts > 0 ? Math.round((st.wrong / st.attempts) * 100) : 0;
+        return {
+          id: q.id,
+          code: q.code,
+          question: q.question,
+          attempts: st.attempts,
+          wrong: st.wrong,
+          errorRate: errorRate
+        };
+      }).filter(function (item) {
+        return item.wrong > 0;
+      }).sort(function (a, b) {
+        return b.wrong - a.wrong || b.errorRate - a.errorRate;
+      });
+
+      if (statsArr.length === 0) {
+        if (wrap) wrap.classList.add(`is-hidden`);
+        if (listEl) {
+          listEl.innerHTML = `<div class="empty-state">لم تُسجل أخطاء في المعايير حتى الآن. بمجرد تفاعل الموظفين مع الأسئلة سيظهر هنا ترتيب المعايير الأكثر خطأً.</div>`;
+        }
+        return;
+      }
+
+      if (wrap) wrap.classList.remove(`is-hidden`);
+      const topMissed = statsArr.slice(0, 8);
+
+      if (canvas && window.Chart) {
+        if (missedChartInstance) {
+          missedChartInstance.destroy();
+          missedChartInstance = null;
+        }
+        const rootStyles = getComputedStyle(document.documentElement);
+        const cPrimary = rootStyles.getPropertyValue(`--primary`).trim();
+        const cPrimaryLight = rootStyles.getPropertyValue(`--on-primary-container`).trim();
+        const cText = rootStyles.getPropertyValue(`--on-surface`).trim();
+        const cMuted = rootStyles.getPropertyValue(`--on-surface-variant`).trim();
+        const cGrid = rootStyles.getPropertyValue(`--outline-variant`).trim();
+
+        missedChartInstance = new window.Chart(canvas.getContext(`2d`), {
+          type: `bar`,
+          data: {
+            labels: topMissed.map(function (item) { return `${item.code} (س${item.id})`; }),
+            datasets: [{
+              label: `عدد الإجابات الخاطئة`,
+              data: topMissed.map(function (item) { return item.wrong; }),
+              backgroundColor: cPrimary,
+              borderColor: cPrimaryLight,
+              borderWidth: 1,
+              borderRadius: 4
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            indexAxis: `y`,
+            plugins: {
+              legend: {
+                labels: { color: cText }
+              }
+            },
+            scales: {
+              x: {
+                beginAtZero: true,
+                ticks: { color: cMuted, stepSize: 1 },
+                grid: { color: cGrid }
+              },
+              y: {
+                ticks: { color: cText },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+
+      if (listEl) {
+        let rows = ``;
+        for (let i = 0; i < topMissed.length; i += 1) {
+          const item = topMissed[i];
+          rows += `
+            <tr>
+              <td class="num-cell">${item.code}</td>
+              <td>${escapeHtml(item.question)}</td>
+              <td class="num-cell">${item.wrong} من ${item.attempts}</td>
+              <td class="num-cell"><span class="pill-badge pill-error">${item.errorRate}% خطأ</span></td>
+            </tr>
+          `;
+        }
+        listEl.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>كود المعيار</th>
+                  <th>السؤال / المعيار</th>
+                  <th>الأخطاء / المحاولات</th>
+                  <th>نسبة الخطأ</th>
+                </tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function renderDirectorTables() {
+      const wrap = document.getElementById(`dir-staff-table-wrap`);
+      if (!wrap) return;
+
+      const deptEl = document.getElementById(`dir-filter-dept`);
+      const searchEl = document.getElementById(`dir-search-name`);
+      const deptFilter = deptEl ? deptEl.value : `ALL`;
+      const query = searchEl ? searchEl.value.trim().toLowerCase() : ``;
+
+      const filtered = appState.staffRecords.filter(function (r) {
+        const matchDept = deptFilter === `ALL` || r.department === deptFilter;
+        const matchName = !query || r.name.toLowerCase().includes(query);
+        return matchDept && matchName;
+      });
+
+      if (filtered.length === 0) {
+        wrap.innerHTML = `<div class="empty-state">لا توجد نتائج مطابقة للبحث أو الفلتر المحدد حالياً.</div>`;
+        return;
+      }
+
+      let rows = ``;
+      for (let i = 0; i < filtered.length; i += 1) {
+        const r = filtered[i];
+        const statusBadge = r.pct >= 80
+          ? `<span class="pill-badge pill-mint">مجتاز (${r.pct}%)</span>`
+          : `<span class="pill-badge pill-error">يحتاج دعم (${r.pct}%)</span>`;
+        rows += `
+          <tr>
+            <td><strong>${escapeHtml(r.name)}</strong></td>
+            <td>${escapeHtml(r.department)}</td>
+            <td>${escapeHtml(r.role)}</td>
+            <td class="num-cell">${r.score} / ${r.total}</td>
+            <td>${statusBadge}</td>
+            <td class="num-cell">${escapeHtml(r.dateLabel)}</td>
+          </tr>
+        `;
+      }
+
+      wrap.innerHTML = `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الموظف</th>
+                <th>القسم</th>
+                <th>التصنيف</th>
+                <th>الدرجة</th>
+                <th>الحالة</th>
+                <th>التاريخ</th>
+              </tr>
+            </thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderDirectorNeeds() {
+      const container = document.getElementById(`dir-needs-container`);
+      if (!container) return;
+
+      const deptEl = document.getElementById(`dir-needs-dept`);
+      const urgEl = document.getElementById(`dir-needs-urgency`);
+      const deptFilter = deptEl ? deptEl.value : `ALL`;
+      const urgFilter = urgEl ? urgEl.value : `ALL`;
+
+      const filtered = appState.trainingNeeds.filter(function (n) {
+        const matchDept = deptFilter === `ALL` || n.department === deptFilter;
+        const matchUrg = urgFilter === `ALL` || n.urgency === urgFilter;
+        return matchDept && matchUrg;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">لا توجد احتياجات تدريبية مسجلة مطابقة للتصفية الحالية.</div>`;
+        return;
+      }
+
+      container.innerHTML = `<div class="needs-cards">` + filtered.map(function (n) {
+        const urgClass = n.urgency === `عاجل ومرتفع`
+          ? `pill-error`
+          : (n.urgency === `متوسط` ? `pill-gold` : `pill-sky`);
+        return `
+          <div class="need-card">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+              <strong>${escapeHtml(n.name)}</strong>
+              <span class="pill-badge ${urgClass}">${escapeHtml(n.urgency)}</span>
+            </div>
+            <div style="font-size: var(--label-size); color: var(--tertiary);">
+              ${escapeHtml(n.department)} · ${escapeHtml(n.role)} · ${escapeHtml(n.domain || `عام`)}
+            </div>
+            <p style="margin: var(--space-xs) 0; color: var(--on-surface); line-height: 1.6;">
+              ${escapeHtml(n.text)}
+            </p>
+            <div style="font-size: 0.75rem; color: var(--on-surface-variant);" class="num-cell">
+              تاريخ التسجيل: ${escapeHtml(n.dateLabel)}
+            </div>
+          </div>
+        `;
+      }).join(``) + `</div>`;
+    }
+
+    function exportDirectorCsv() {
+      const header = [`الاسم`, `القسم`, `التصنيف`, `الدرجة`, `الإجمالي`, `النسبة%`, `التاريخ`];
+      const rows = appState.staffRecords.map(function (r) {
+        return [r.name, r.department, r.role, r.score, r.total, r.pct, r.dateLabel].map(function (v) {
+          return `"${String(v).replace(/"/g, `""`)}"`;
+        }).join(`,`);
+      });
+      const csv = `\uFEFF` + [header.join(`,`)].concat(rows).join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csv,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `Qantara_GAHAR_Quality_Report.csv`
+        });
+      }
+    }
+
+    function resetAllPortalData(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `اضغط مجدداً لتأكيد مسح كافة السجلات`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.innerHTML = `<i data-lucide="trash-2" aria-hidden="true"></i><span>تصفير السجلات</span>`;
+      }
+      appState.staffRecords = [];
+      appState.trainingNeeds = [];
+      appState.questionStats = {};
+      persistState();
+      renderDirectorKPIs();
+      renderMissedStandardsChart();
+      renderDirectorTables();
+      renderDirectorNeeds();
+      refreshIcons();
+    }
+
+    function escapeHtml(str) {
+      return String(str || ``)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = {
+              activeView: saved.activeView || `arena`,
+              employee: saved.employee || { name: ``, department: ``, role: `` },
+              currentIdx: typeof saved.currentIdx === `number` ? saved.currentIdx : 0,
+              answers: saved.answers || {},
+              countedQuestions: saved.countedQuestions || {},
+              completedAttemptSaved: Boolean(saved.completedAttemptSaved),
+              staffRecords: Array.isArray(saved.staffRecords) ? saved.staffRecords : [],
+              trainingNeeds: Array.isArray(saved.trainingNeeds) ? saved.trainingNeeds : [],
+              questionStats: saved.questionStats || {}
+            };
+          }
+        }
+      } catch (err) {
+        // Proceed with clean defaults if state retrieval fails
+      }
+
+      if (appState.currentIdx < 0 || appState.currentIdx >= QUESTIONS.length) {
+        appState.currentIdx = 0;
+      }
+
+      const nameEl = document.getElementById(`emp-name`);
+      const deptEl = document.getElementById(`emp-dept`);
+      const roleEl = document.getElementById(`emp-role`);
+      if (nameEl && appState.employee.name) nameEl.value = appState.employee.name;
+      if (deptEl && appState.employee.department) deptEl.value = appState.employee.department;
+      if (roleEl && appState.employee.role) roleEl.value = appState.employee.role;
+
+      updateProfileBadge();
+      renderCurrentQuestion();
+      switchView(appState.activeView || `arena`);
+      refreshIcons();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
